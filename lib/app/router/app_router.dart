@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/constants/app_constants.dart';
 import '../../features/workspace/domain/models/workspace_status.dart';
 
 import '../../features/workspace/presentation/screens/workspace_gate_screen.dart';
@@ -45,7 +46,6 @@ import '../../features/suppliers/presentation/suppliers_screen.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/finance/presentation/finance_screen.dart';
 import '../../features/inventory/presentation/inventory_screen.dart';
-import '../../features/notifications/presentation/stock_notifications_screen.dart';
 import '../../features/sales/presentation/sales_screen.dart';
 
 // SETTINGS
@@ -399,12 +399,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 
       if (FeatureAvailability.showDevelopmentModules)
         GoRoute(
-          path: AppRoutes.notifications,
-          builder: (context, state) => const StockNotificationsScreen(),
-        ),
-
-      if (FeatureAvailability.showDevelopmentModules)
-        GoRoute(
           path: AppRoutes.customers,
           builder: (context, state) => const CustomersScreen(),
         ),
@@ -482,7 +476,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     context.go(AppRoutes.home);
                   },
 
-                  child: const Text('Return to NEXU'),
+                  child: const Text('Return to ${AppConstants.appName}'),
                 ),
               ],
             ),

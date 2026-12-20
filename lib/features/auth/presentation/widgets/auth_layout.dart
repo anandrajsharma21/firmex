@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/constants/app_constants.dart';
+import '../../../../core/theme/firmex_colors.dart';
 import '../../../../core/theme/app_theme_context.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_logo.dart';
@@ -68,7 +70,7 @@ class AuthLayout extends StatelessWidget {
                                     fit: BoxFit.scaleDown,
                                     alignment: Alignment.centerLeft,
                                     child: Text(
-                                      'nexu.',
+                                      AppConstants.appName,
 
                                       style: context.typography.headlineMedium
                                           ?.copyWith(
@@ -127,7 +129,7 @@ class AuthLayout extends StatelessWidget {
 
                                 Flexible(
                                   child: Text(
-                                    'NEXU Business Workspace',
+                                    '${AppConstants.appName} Business Workspace',
 
                                     style: context.typography.bodySmall
                                         ?.copyWith(
@@ -163,12 +165,7 @@ class _BrandPanel extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(32),
 
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-
-          colors: [Color(0xFF312E81), Color(0xFF17152B), Color(0xFF090C15)],
-        ),
+        color: FirmexColors.midnight,
       ),
 
       child: Center(
@@ -179,16 +176,14 @@ class _BrandPanel extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
 
             children: [
-              const AppLogo(
-                size: 130,
-                showBackground: false,
-                foregroundColor: Color(0xFFA5B4FC),
-              ),
+              const AppLogo(size: 130, showBackground: false),
+              const SizedBox(height: AppSpacing.md),
+              const AppWordmark(onDark: true, height: 20),
 
               const SizedBox(height: 32),
 
               const Text(
-                'Everything in control.',
+                AppConstants.tagline,
 
                 textAlign: TextAlign.center,
 
@@ -209,7 +204,7 @@ class _BrandPanel extends StatelessWidget {
                 textAlign: TextAlign.center,
 
                 style: TextStyle(
-                  color: Color(0xFFC7D2FE),
+                  color: FirmexColors.mutedOnMidnight,
                   fontSize: 17,
                   height: 1.6,
                 ),
@@ -267,7 +262,7 @@ class _FeatureChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
 
         children: [
-          Icon(icon, color: const Color(0xFFC7D2FE), size: 18),
+          Icon(icon, color: FirmexColors.champagne, size: 18),
 
           const SizedBox(width: 8),
 

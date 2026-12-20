@@ -699,7 +699,6 @@ class _CreateWorkspaceScreenState extends ConsumerState<CreateWorkspaceScreen> {
             : _step == 2
             ? 'Create my business'
             : 'Continue',
-        type: AppButtonType.gradient,
         trailingIcon: _step == 2 ? LucideIcons.check : LucideIcons.arrowRight,
         isLoading: _submitting,
         onPressed: busy

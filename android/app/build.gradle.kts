@@ -49,6 +49,22 @@ android {
         }
     }
 
+    flavorDimensions += "environment"
+
+    productFlavors {
+        create("production") {
+            dimension = "environment"
+            applicationId = "com.example.nexu"
+            manifestPlaceholders["nexuAppName"] = "Firmex"
+        }
+
+        create("beta") {
+            dimension = "environment"
+            applicationId = "com.example.nexu.beta"
+            manifestPlaceholders["nexuAppName"] = "Firmex Beta"
+        }
+    }
+
     buildTypes {
         release {
             signingConfig = signingConfigs.findByName("nexuRelease")

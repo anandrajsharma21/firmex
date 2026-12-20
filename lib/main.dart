@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/constants/app_constants.dart';
 import 'app/app.dart';
 import 'core/providers/appearance_provider.dart';
 import 'core/services/firebase_environment.dart';
@@ -60,7 +61,7 @@ class _StartupState extends ConsumerState<_Startup> {
         final failed = snapshot.connectionState == ConnectionState.done;
         final appearance = ref.watch(appearanceProvider);
         return MaterialApp(
-          title: 'NEXU',
+          title: AppConstants.appName,
           debugShowCheckedModeBanner: false,
           theme: AppThemeEngine.light(appearance.designStyle),
           darkTheme: AppThemeEngine.dark(appearance.designStyle),
@@ -75,7 +76,9 @@ class _StartupState extends ConsumerState<_Startup> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Text('Unable to start NEXU'),
+                            const Text(
+                              'Unable to start ${AppConstants.appName}',
+                            ),
                             const SizedBox(height: 16),
                             AppButton(
                               label: 'Try again',
@@ -88,7 +91,7 @@ class _StartupState extends ConsumerState<_Startup> {
                         ),
                       )
                     : const CircularProgressIndicator(
-                        semanticsLabel: 'Starting NEXU',
+                        semanticsLabel: 'Starting ${AppConstants.appName}',
                       ),
               ),
             ),

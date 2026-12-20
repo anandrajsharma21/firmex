@@ -1,102 +1,166 @@
-# NEXU ERP
+# FIRMEX
 
-[![Verify NEXU](https://github.com/anandrajsharma21/NEXU/actions/workflows/verify.yml/badge.svg?branch=main&event=push)](https://github.com/anandrajsharma21/NEXU/actions/workflows/verify.yml)
-[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-2563eb)](LICENSE)
-[![Flutter](https://img.shields.io/badge/Flutter-3.47.9-02569B)](https://flutter.dev/)
-[![Dart](https://img.shields.io/badge/Dart-3.13.7-0175C2)](https://dart.dev/)
-[![Firebase](https://img.shields.io/badge/Firebase-Emulator%20Suite-FF9100)](https://firebase.google.com/docs/emulator-suite)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Functions-3178C6)](https://www.typescriptlang.org/)
+### Enterprise Resource Planning & Business Management
 
-NEXU is an open-source, cross-platform enterprise resource planning (ERP) and business management platform built with Flutter and Firebase. Its goal is to give retailers, entrepreneurs, and growing organizations one workspace for day-to-day operations and financial records, with consistent workflows across mobile and desktop.
+FIRMEX is a multiplatform business management application designed for Indian businesses, built using Flutter and Firebase.
 
-**Status:** Active development. The public release is intended for local evaluation and contributions using synthetic data. Current financial workflows use INR. See [known limitations](docs/KNOWN_ISSUES.md) and the [roadmap](docs/ROADMAP.md) for unfinished work.
+- **Downloadable release:** NEXU v0.1.0 Beta 1
+- **Firmex status:** Development preview
+- **Platforms:** Android · Windows · Web
 
-## Implemented features
+## Downloads
 
-| Area | Available in the public release |
-| --- | --- |
-| Accounts and workspaces | Email sign-in, verification and recovery, personal profile export, workspace switching, invitations, roles, membership management, and ownership transfer |
-| Customer and supplier directories | Contact records, customer receivables, supplier payables, and outstanding refund balances |
-| Inventory | Products and categories, searchable stock records, warehouse stock and transfers, movement history, and estimated stock cost |
-| Sales | Paid and credit sales, checkout recovery, customer collections, eligible returns and refunds, and filtered sales history |
-| Purchases | Purchase orders, receiving, supplier payments, purchase returns and refunds, and purchase history |
-| Documents | Invoice drafts, numbering and issuance, invoice PDF export, and credit notes on eligible paid returns |
-| Finance and accounting | Accounts, income, expenses, transfers, transaction categories, balanced manual journals and reversals, and a trial balance |
-| Budgets and reporting | Monthly and category expense budgets, monthly activity CSV, current outstanding balances, manual-ledger profit and loss, balance sheet, and classified cash flow |
-| Workforce | Employee profiles, attendance, and a role-restricted monthly payroll register |
-| Dashboard and settings | Workspace dashboard, business profile, adaptive navigation, and light, dark, and system appearance |
-| Subscription entitlements | Read-only plan and feature grant information |
+These archives are from the original NEXU Beta 1 preview. The Firmex branding is available in the development source.
 
-The [feature guide](docs/FEATURES.md) describes workflow boundaries. Work under development includes GST documents and reporting, cross-module general-ledger and invoice reconciliation, payroll disbursement, full workspace backup and restore, and account deletion and workspace archival. Live billing is disabled. Tax compliance outside the current development scope and multi-currency workflows remain unverified.
+| Platform | Download |
+|---|---|
+| Android | [Signed APK](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/NEXU-Beta-Android.apk) |
+| Windows | [Desktop application](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/NEXU-Beta-Windows.zip) |
+| Web | [Web package](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/NEXU-Beta-Web.zip) |
+| Integrity | [SHA256 checksums](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) |
 
-## Platforms
+## Core Modules
 
-| Platform | Verification | Development command |
-| --- | --- | --- |
-| Android | Debug and unsigned release builds compiled, including the App Bundle | `flutter run -d <android-device-id>` |
-| Windows | Debug build compiled | `flutter run -d windows` |
-| Web | Web build compiled | `flutter run -d chrome` |
-| iOS, macOS, Linux | Runner source is included. Builds and plugin compatibility remain unverified. | See [platform setup](docs/SETUP.md) |
+- Authentication and account management
+- Organization and workspace management
+- Customer and supplier management
+- Inventory and warehouse management
+- Sales and purchase management
+- Finance and accounting
+- GST invoicing
+- Payment management
+- Business dashboards
+- Role-based access control
+- Application appearance and language settings
 
-Signed-in coverage varies by platform. Build verification confirms compilation. See [known limitations](docs/KNOWN_ISSUES.md) for device testing status. The repository currently has no cleared demo screenshots.
+Module availability and functionality may vary during Beta development.
 
-## Architecture and stack
+## Technology Stack
 
-Flutter and Dart provide the application. Riverpod and GoRouter handle state and routes. Firebase Authentication handles identity, Cloud Firestore stores workspace records, and TypeScript Cloud Functions enforce role checks and business rules. Financial and inventory operations use server-side transactions where supported. The Windows client uses the authenticated Firebase callable protocol.
+| Component | Technology |
+|---|---|
+| Application | Flutter and Dart |
+| Backend | Node.js and TypeScript |
+| Authentication | Firebase Authentication |
+| Database | Cloud Firestore |
+| Backend services | Firebase Cloud Functions |
+| State management | Riverpod |
+| Version control | Git and GitHub |
 
-| Path | Contents |
-| --- | --- |
-| [lib/](lib/) | Flutter app, feature modules, and shared UI and services |
-| [functions/](functions/) | TypeScript backend and backend tests |
-| [firestore.rules](firestore.rules) and [firestore.indexes.json](firestore.indexes.json) | Database permissions and indexes |
-| [test/](test/) and [firestore-tests/](firestore-tests/) | Flutter and Firestore rules tests |
-| [android/](android/), [windows/](windows/), [web/](web/), [ios/](ios/), [macos/](macos/), [linux/](linux/) | Platform runners |
-| [assets/](assets/), [licenses/](licenses/), and [docs/](docs/) | Assets, notices, and guides |
+## Installation
 
-## Run locally
+### Android
 
-Install Git, Flutter **3.47.9** with Dart **3.13.7**, Node.js **24** with npm, JDK **21**, and the Firebase CLI. Run `flutter doctor -v` and resolve toolchain issues for your target.
+1. Download the signed APK.
+2. Allow installation from the downloading application if prompted.
+3. Install and launch NEXU Beta.
 
-- **Android Studio**. Open the cloned repository, install the Flutter and Dart plugins and the Android SDK, and accept Android SDK licenses. Start a virtual device and select it from `flutter devices`.
-- **Windows**. Install Visual Studio with the Desktop development with C++ workload.
-- **Web**. Install Chrome for Flutter’s Chrome development target.
+### Windows
 
-```sh
-git clone https://github.com/anandrajsharma21/NEXU.git
-cd NEXU
-flutter pub get --enforce-lockfile
+1. Download and extract the Windows ZIP.
+2. Keep all DLL files and application data together.
+3. Launch `nexu.exe`.
+
+### Web
+
+1. Download and extract the Web ZIP.
+2. Open a terminal inside the extracted folder.
+3. Start a local web server:
+
+```bash
+python -m http.server 8085 --bind 127.0.0.1
+```
+
+4. Open `http://localhost:8085` in your browser.
+
+## Local Development
+
+### Requirements
+
+- Compatible Flutter and Dart SDK
+- Node.js 24
+- Firebase CLI
+- Supported Java Development Kit
+- Android Studio for Android development
+- Visual Studio C++ desktop development tools for Windows builds
+
+### Setup
+
+```bash
+flutter pub get
 npm --prefix functions ci
 npm --prefix functions run build
+```
+
+### Firebase Emulator
+
+```bash
 firebase emulators:start --project demo-nexu --only auth,firestore,functions
 ```
 
-Keep the emulators running and launch your target in a second terminal using the platform table. Local Windows and web use `127.0.0.1`. Android virtual devices use `10.0.2.2`. See [platform setup](docs/SETUP.md) and [Firebase setup](docs/FIREBASE_SETUP.md) for emulator ports, device routing, and email verification.
+In another terminal:
 
-To use a Firebase project you own, follow the [hosted Firebase setup](docs/FIREBASE_SETUP.md#use-your-own-firebase-project). Generate your own platform configuration with FlutterFire CLI before explicitly disabling emulator mode. Keep hosted credentials and business records outside public contributions.
+```bash
+flutter run --dart-define=NEXU_FIREBASE_EMULATOR=true
+```
 
-## Build and test
+### Build Beta Packages
 
-```sh
+```bash
+flutter build apk --release --flavor beta --dart-define=NEXU_BETA=true
+
+flutter build windows --release --dart-define=NEXU_BETA=true
+
+flutter build web --release --dart-define=NEXU_BETA=true
+```
+
+Android distribution requires appropriate release signing.
+
+## Testing
+
+```bash
 flutter analyze
 flutter test
 npm --prefix functions run lint
 npm --prefix functions run build
-flutter build apk --debug
-flutter build windows --debug
-flutter build web
 ```
 
-Choose builds supported by your host. The [testing guide](docs/TESTING.md) includes the emulator integration and Firestore rules commands. Use `flutter run` for an emulator-connected demo. Release-mode builds require developer-owned Firebase configuration to run.
+415 Flutter tests passed during Beta release preparation.
 
-## Security, contributions, and project links
+## Security
 
-Firebase Authentication, Firestore rules, and callable role checks enforce workspace boundaries. Develop with the `demo-nexu` emulators and synthetic records. Follow the [security policy](SECURITY.md) to report a vulnerability privately.
+FIRMEX uses Firebase Authentication, Firestore security rules, workspace isolation and role-based authorization mechanisms.
 
-- [Setup](docs/SETUP.md), [Firebase configuration](docs/FIREBASE_SETUP.md), and [testing](docs/TESTING.md)
-- [Architecture](docs/ARCHITECTURE.md), [database schema](docs/DATABASE_SCHEMA.md), and [API contracts](docs/API_CONTRACTS.md)
-- [Features](docs/FEATURES.md), [roadmap](docs/ROADMAP.md), [known limitations](docs/KNOWN_ISSUES.md), and [changelog](CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md), [public release process](docs/RELEASE_PROCESS.md), [issues](https://github.com/anandrajsharma21/NEXU/issues), and [pull requests](https://github.com/anandrajsharma21/NEXU/pulls)
+Production and Beta Firebase environments are configured separately.
 
-Maintainer [anandrajsharma21](https://github.com/anandrajsharma21) · [GitHub repository](https://github.com/anandrajsharma21/NEXU)
+Never commit private signing keys, service account credentials or passwords.
 
-NEXU application source is distributed under the [GNU General Public License v3](LICENSE). The invoice font carries a separate [SIL Open Font License](assets/invoices/OFL.txt). See [third-party notices](THIRD_PARTY_NOTICES.md) for platform assets and dependency licenses.
+See [SECURITY.md](SECURITY.md) for security reporting information.
+
+## Known Limitations
+
+- Online backend hosting is pending.
+- Backend-dependent business operations may be unavailable.
+- Web hosting is not currently enabled.
+- Complete end-to-end testing and security validation remain pending.
+- Public release tags may not correspond exactly to the binary build source.
+- This Beta is not intended for production operations or sensitive business data.
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Development task register](docs/MASTER_TASKS.md)
+- [Test report](docs/TEST_REPORT.md)
+- [Release checklist](docs/RELEASE_CHECKLIST.md)
+
+## Feedback
+
+Report bugs, feature requests and suggestions through [GitHub Issues](https://github.com/anandrajsharma21/firmex/issues).
+
+## License
+
+See the [LICENSE](LICENSE) file and [Third-Party Notices](THIRD_PARTY_NOTICES.md).
+
+---
+
+**FIRMEX — Connected Business Management**
