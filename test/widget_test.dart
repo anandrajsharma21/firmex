@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:nexu/core/constants/app_constants.dart';
 import 'package:nexu/features/splash/presentation/splash_screen.dart';
 
 void main() {
@@ -18,7 +19,15 @@ void main() {
       ),
     );
 
-    expect(find.text('NEXU'), findsOneWidget);
+    expect(find.text('FIRMEX'), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Image &&
+            widget.image == const AssetImage(AppConstants.logoAsset),
+      ),
+      findsOneWidget,
+    );
 
     await tester.pump(const Duration(milliseconds: 2600));
 

@@ -4,18 +4,20 @@
 
 FIRMEX is a multiplatform business management application designed for Indian businesses, built using Flutter and Firebase.
 
-**Release:** v0.1.0 Beta 1  
-**Status:** Public Beta Preview  
-**Platforms:** Android · Windows · Web
+- **Downloadable release:** NEXU v0.1.0 Beta 1
+- **Firmex status:** Development preview
+- **Platforms:** Android · Windows · Web
 
 ## Downloads
 
+These archives are from the original NEXU Beta 1 preview. The Firmex branding is available in the development source.
+
 | Platform | Download |
 |---|---|
-| Android | [Signed APK](https://github.com/anandrajsharma21/NEXU/releases/download/v0.1.0-beta.1/NEXU-Beta-Android.apk) |
-| Windows | [Desktop application](https://github.com/anandrajsharma21/NEXU/releases/download/v0.1.0-beta.1/NEXU-Beta-Windows.zip) |
-| Web | [Web package](https://github.com/anandrajsharma21/NEXU/releases/download/v0.1.0-beta.1/NEXU-Beta-Web.zip) |
-| Integrity | [SHA256 checksums](https://github.com/anandrajsharma21/NEXU/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) |
+| Android | [Signed APK](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/NEXU-Beta-Android.apk) |
+| Windows | [Desktop application](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/NEXU-Beta-Windows.zip) |
+| Web | [Web package](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/NEXU-Beta-Web.zip) |
+| Integrity | [SHA256 checksums](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) |
 
 ## Core Modules
 
@@ -153,7 +155,7 @@ See [SECURITY.md](SECURITY.md) for security reporting information.
 
 ## Feedback
 
-Report bugs, feature requests and suggestions through [GitHub Issues](https://github.com/anandrajsharma21/NEXU/issues).
+Report bugs, feature requests and suggestions through [GitHub Issues](https://github.com/anandrajsharma21/firmex/issues).
 
 ## License
 

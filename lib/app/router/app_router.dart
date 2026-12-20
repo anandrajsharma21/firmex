@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/constants/app_constants.dart';
 import '../../features/workspace/domain/models/workspace_status.dart';
 
 import '../../features/workspace/presentation/screens/workspace_gate_screen.dart';
@@ -475,7 +476,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     context.go(AppRoutes.home);
                   },
 
-                  child: const Text('Return to NEXU'),
+                  child: const Text('Return to ${AppConstants.appName}'),
                 ),
               ],
             ),

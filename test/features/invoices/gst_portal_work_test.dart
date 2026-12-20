@@ -1,9 +1,11 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nexu/features/invoices/domain/gst_input_credit.dart';
 import 'package:nexu/features/invoices/domain/gst_portal_request.dart';
 import 'package:nexu/features/invoices/domain/gst_return_review.dart';
+import 'package:nexu/features/invoices/presentation/gst_input_credit_dialog.dart';
 
 void main() {
   final line = {
@@ -88,6 +90,60 @@ void main() {
     },
   );
 
+  test('both portal exports reject inconsistent original invoice amounts', () {
+    final invoice = {
+      'status': 'issued',
+      'invoiceNumber': 'T/2026/00000001',
+      'issuedAt': DateTime.utc(2026, 12, 14).millisecondsSinceEpoch,
+      'sellerName': 'Legal supplier',
+      'buyerName': 'Registered buyer',
+      'totalMinor': 11800,
+      'taxMinor': 1800,
+      'gst': document,
+      'lines': [
+        {'quantity': 2, 'unitPriceMinor': 5500, 'discountMinor': 1000},
+      ],
+    };
+    for (final standalone in [false, true]) {
+      Map<String, Object?> prepare(Map snapshot) => gstPortalRequest(
+        snapshot,
+        seller: (locality: 'Thane', pin: 400601),
+        buyer: (locality: 'Mumbai', pin: 400001),
+        road: (distance: 30, vehicle: 'MH01AB1234', overDimensional: false),
+        standaloneEway: standalone,
+      );
+      expect(prepare(invoice), isNotEmpty);
+      for (final snapshot in [
+        {...invoice, 'totalMinor': 11801},
+        {...invoice, 'taxMinor': 1801},
+        {
+          ...invoice,
+          'gst': {...document, 'cgstMinor': 901},
+        },
+        {
+          ...invoice,
+          'lines': [
+            {'quantity': 2, 'unitPriceMinor': 5500, 'discountMinor': 999},
+          ],
+        },
+        {
+          ...invoice,
+          'gst': {
+            ...document,
+            'cgstMinor': 0,
+            'localMinor': 0,
+            'igstMinor': 1800,
+            'lines': [
+              {...line, 'cgstMinor': 0, 'localMinor': 0, 'igstMinor': 1800},
+            ],
+          },
+        },
+      ]) {
+        expect(() => prepare(snapshot), throwsFormatException);
+      }
+    }
+  });
+
   test('reads portal B2B data and exports amounts for human ITC review', () {
     final statement = readGstr2b(
       jsonEncode({
@@ -117,6 +173,21 @@ void main() {
       }),
     );
     expect(statement.bills.single['taxMinor'], 1800);
+    expect(statement.bills.single['billDate'], '2026-12-13');
+    expect(inputCreditReviewSummary(statement), {
+      InputCreditFollowUp.purchaseComparisonPending: 1,
+    });
+    final local = inputCreditReviewCsv(statement);
+    expect(local, contains('"Purchase comparison pending"'));
+    expect(inputCreditStatementTaxTotals(statement), {
+      'igst': BigInt.zero,
+      'cgst': BigInt.from(900),
+      'sgst': BigInt.from(900),
+      'cess': BigInt.zero,
+    });
+    expect(local, isNot(contains('Purchase not matched')));
+    expect(local, contains('"0.00","9.00","9.00","0.00"'));
+    expect(() => inputCreditReviewCsv(statement, []), throwsStateError);
     final csv = inputCreditReviewCsv(statement, [
       {
         'status': 'amounts-match',
@@ -125,8 +196,27 @@ void main() {
       },
     ]);
     expect(csv, contains('Verify date and tax heads'));
-    expect(csv, contains('Confirm statutory eligibility before claiming'));
+    expect(
+      csv,
+      contains('Verify the supplier invoice date and statutory eligibility'),
+    );
+    expect(
+      csv,
+      contains(
+        '"Portal IGST (INR)","Portal CGST (INR)","Portal SGST/UTGST (INR)","Portal Cess (INR)"',
+      ),
+    );
+    expect(csv, contains('"0.00","9.00","9.00","0.00"'));
     expect(csv, contains('"Sections outside this B2B review","cdnr"'));
+    final mismatch = inputCreditReviewCsv(statement, [
+      {
+        'status': 'amounts-match',
+        'billDateMatch': 'mismatch',
+        'ledgerBillDate': '2026-12-12',
+      },
+    ]);
+    expect(mismatch, contains('"2026-12-12","Dates differ"'));
+    expect(mismatch, contains('Reconcile the supplier invoice date'));
   });
 
   test('GSTR-2B review flags blocked, reverse-charge and unresolved bills', () {
@@ -161,17 +251,135 @@ void main() {
         },
       }),
     );
-    final csv = inputCreditReviewCsv(statement, [
+    final comparisons = [
       {'status': 'amounts-match'},
       {'status': 'amounts-match'},
       {'status': 'return-review'},
       {'status': 'amounts-match'},
-    ]);
+    ];
+    final csv = inputCreditReviewCsv(statement, comparisons);
     final rows = csv.split('\r\n');
     expect(rows[1], contains('"N","Time limit","N"'));
     expect(rows[1], contains('GST Portal marks credit unavailable'));
     expect(rows[2], contains('Confirm reverse-charge tax payment'));
     expect(rows[3], contains('Review supplier return and credit note'));
     expect(rows[4], contains('Review statement availability'));
+    expect(inputCreditReviewSummary(statement, comparisons), {
+      InputCreditFollowUp.unavailable: 1,
+      InputCreditFollowUp.reverseCharge: 1,
+      InputCreditFollowUp.supplierReturn: 1,
+      InputCreditFollowUp.incomplete: 1,
+    });
+    expect(inputCreditReviewSummary(statement), {
+      InputCreditFollowUp.unavailable: 1,
+      InputCreditFollowUp.reverseCharge: 1,
+      InputCreditFollowUp.purchaseComparisonPending: 1,
+      InputCreditFollowUp.incomplete: 1,
+    });
   });
+
+  test('preserves individual tax heads across multiple items', () {
+    InputCreditStatement statement(List<Map> items) => readGstr2b(
+      jsonEncode({
+        'gstin': '27AAPFU0939F1ZV',
+        'rtnprd': '122026',
+        'docdata': {
+          'b2b': [
+            {
+              'ctin': '27AAACR5055K1Z7',
+              'inv': [
+                {
+                  'inum': 'A-2',
+                  'dt': '13-12-2026',
+                  'val': 130,
+                  'items': items,
+                  'itcavl': 'Y',
+                  'rev': 'N',
+                },
+              ],
+            },
+          ],
+        },
+      }),
+    );
+    final imported = statement([
+      {'camt': 4.25, 'samt': 4.25, 'csamt': 0.5},
+      {'camt': 4.75, 'samt': 4.75, 'csamt': 0.5},
+    ]);
+    expect(imported.bills.single['taxMinor'], 1900);
+    expect(imported.bills.single['taxHeads'], {
+      'igst': 0,
+      'cgst': 900,
+      'sgst': 900,
+      'cess': 100,
+    });
+    expect(
+      () => statement([
+        {'unknown': 18},
+      ]),
+      throwsFormatException,
+    );
+    expect(
+      () => statement([
+        {'iamt': 200},
+      ]),
+      throwsFormatException,
+    );
+    expect(
+      inputCreditReviewSummary(imported, [
+        {'status': 'amounts-match', 'billDateMatch': 'match'},
+      ]),
+      {InputCreditFollowUp.verifyEligibility: 1},
+    );
+  });
+
+  testWidgets(
+    'review actions remain reachable across phone and desktop widths',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      final statement = (
+        gstin: '27AAPFU0939F1ZV',
+        period: '122026',
+        bills: <Map<String, Object?>>[{}],
+        otherSections: ['cdnr', 'b2ba'],
+      );
+      for (final dark in [false, true]) {
+        for (final width in [
+          320.0,
+          360.0,
+          390.0,
+          768.0,
+          1024.0,
+          1280.0,
+          1920.0,
+        ]) {
+          tester.view.physicalSize = Size(width, 600);
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: dark ? ThemeData.dark() : ThemeData.light(),
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: const TextScaler.linear(2)),
+                child: child!,
+              ),
+              home: GstInputCreditDialog(
+                statement: statement,
+                summary: const {InputCreditFollowUp.missingDate: 1},
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          expect(find.text('Save review CSV').hitTestable(), findsOneWidget);
+          expect(find.text('Close').hitTestable(), findsOneWidget);
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: 'Width $width, dark $dark',
+          );
+        }
+      }
+    },
+  );
 }

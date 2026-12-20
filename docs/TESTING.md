@@ -1,5 +1,10 @@
 # Testing
 
+## Firmex and GST checkpoint
+
+Flutter analysis and 426 Flutter tests passed for the public branding checkpoint. For the GST and accounting update, 111 targeted Flutter tests, backend lint and compilation passed, along with three demo Firestore integration tests covering GST amounts, tenant and role checks, dated purchases, and ledger export names. The public release retains its original Beta 1 installers and published checksums.
+
+
 Run `flutter pub get`, `flutter analyze` and `flutter test` from the repository root. Widget tests include narrow and wide layouts, light and dark themes, and increased text scaling.
 
 ```sh

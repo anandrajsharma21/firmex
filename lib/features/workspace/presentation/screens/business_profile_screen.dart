@@ -460,7 +460,6 @@ class _BusinessProfileFormState extends ConsumerState<_BusinessProfileForm> {
                   child: AppButton(
                     label: 'Save changes',
                     icon: LucideIcons.save,
-                    type: AppButtonType.gradient,
                     isLoading: _saving,
 
                     onPressed: _saving || !_dirty ? null : _save,

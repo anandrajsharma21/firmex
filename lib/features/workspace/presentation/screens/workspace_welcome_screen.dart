@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/widgets/app_logo.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_dialog.dart';
@@ -96,7 +97,7 @@ class _WorkspaceWelcomeScreenState
         : displayName.split(RegExp(r'\s+')).first;
 
     final greeting = firstName.isEmpty
-        ? 'WELCOME TO NEXU'
+        ? 'WELCOME TO ${AppConstants.brandWordmark}'
         : 'WELCOME, ${firstName.toUpperCase()}';
 
     final busy = _logoutInProgress || authState.isLoading;
@@ -171,7 +172,7 @@ class _WorkspaceWelcomeScreenState
             fit: BoxFit.scaleDown,
             alignment: AlignmentDirectional.centerStart,
             child: Text(
-              'nexu.',
+              AppConstants.appName,
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w800,
                 letterSpacing: -1.5,
@@ -292,7 +293,6 @@ class _WorkspaceWelcomeScreenState
           AppButton(
             label: 'Create my workspace',
             trailingIcon: LucideIcons.arrowRight,
-            type: AppButtonType.gradient,
             onPressed: busy ? null : widget.onCreateWorkspace,
           ),
           delay: 360,

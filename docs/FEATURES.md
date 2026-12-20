@@ -17,7 +17,13 @@
 [Known issues](KNOWN_ISSUES.md) describe workflow limits. The [roadmap](ROADMAP.md) covers planned work.
 ## Interface languages
 
-Use **Language** on the sign-in screen or under **More** to choose a language or follow the device setting. NEXU stores the choice on the device. Shared navigation and the language controls have translations for India’s 22 scheduled languages, English, and 14 other international languages. Flutter controls use available framework translations. Business forms, reports and documents still have English text.
+Use **Language** on the sign-in screen or under **More** to choose a language or follow the device setting. Firmex stores the choice on the device. Shared navigation and the language controls have translations for India’s 22 scheduled languages, English, and 14 other international languages. Flutter controls use available framework translations. Business forms, reports and documents still have English text.
 ## Stock alerts
 
 Open **More** and select the bell to review low-stock and out-of-stock products from the workspace catalogue. Alerts use the default warehouse quantity and each product’s configured alert level. The inbox reads only catalogue data available to members with inventory access. Read status is saved on the device for each user and workspace. A changed product revision can raise the alert again.
+
+## GST statement review and ledger accounts
+
+The GSTR-2B file review can open while invoice history is unavailable. Review the imported tax heads and B2B totals before exporting the statement. Purchase reconciliation checks supplier invoice dates and records follow-up for exceptions.
+
+Workspace owners and admins can rename ledger accounts. Journal entries retain their account IDs and classifications. The new display name also appears in the workspace finance export.

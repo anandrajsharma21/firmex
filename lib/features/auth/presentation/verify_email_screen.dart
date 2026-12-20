@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme_context.dart';
 import '../../../core/widgets/app_widgets.dart';
 
@@ -263,7 +264,7 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen>
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
                           child: Text(
-                            'nexu.',
+                            AppConstants.appName,
                             style: TextStyle(
                               fontSize: 28,
                               fontWeight: FontWeight.w800,
@@ -310,7 +311,7 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen>
                   Text(
                     'Open the verification link in '
                     'your inbox to activate your '
-                    'NEXU account.',
+                    '${AppConstants.appName} account.',
 
                     textAlign: TextAlign.center,
 
@@ -348,8 +349,6 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen>
                     label: "I've verified my email",
 
                     icon: Icons.verified_outlined,
-
-                    type: AppButtonType.gradient,
 
                     isLoading: _isChecking,
 

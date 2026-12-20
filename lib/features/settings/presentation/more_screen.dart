@@ -266,7 +266,7 @@ class MoreScreen extends StatelessWidget {
                   AppCard(
                     onTap: () => showLicensePage(
                       context: context,
-                      applicationName: 'NEXU',
+                      applicationName: AppConstants.productName,
                       applicationVersion: AppConstants.appVersion,
                     ),
                     child: const ListTile(
@@ -282,7 +282,7 @@ class MoreScreen extends StatelessWidget {
                   // APPLICATION VERSION
                   Center(
                     child: Text(
-                      'NEXU v${AppConstants.appVersion}',
+                      '${AppConstants.appName} v${AppConstants.appVersion}',
 
                       style: context.typography.bodySmall?.copyWith(
                         color: context.secondaryText,

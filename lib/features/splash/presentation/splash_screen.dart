@@ -240,14 +240,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                                 size: compact ? 100 : 150,
 
                                 showBackground: false,
-
-                                showShadow: !isMinimal,
-
-                                monochrome: isMinimal,
-
-                                foregroundColor: isMinimal
-                                    ? foreground
-                                    : accent,
                               ),
                             ),
                           ),
@@ -265,7 +257,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                         child: Column(
                           children: [
                             Text(
-                              'NEXU',
+                              AppConstants.brandWordmark,
 
                               style: TextStyle(
                                 color: foreground,
@@ -274,7 +266,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
 
                                 fontWeight: FontWeight.w800,
 
-                                letterSpacing: isMinimal ? 5 : 11,
+                                letterSpacing: isMinimal ? 3 : 5,
                               ),
                             ),
 

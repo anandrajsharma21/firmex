@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/widgets/app_widgets.dart';
 
 import '../../../auth/presentation/providers/auth_provider.dart';
@@ -12,7 +13,7 @@ class LogoutButton extends ConsumerWidget {
     final confirmed = await AppDialog.confirm(
       context,
 
-      title: 'Sign out of NEXU?',
+      title: 'Sign out of ${AppConstants.appName}?',
 
       message:
           'You will need to sign in again '

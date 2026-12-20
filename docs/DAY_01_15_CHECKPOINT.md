@@ -2,7 +2,7 @@
 
 Updated 17 December 2026 on `feature/customers-step-12`. The tracker groups work into Days 1–4 and Days 5–15 as described in the supplied mission.
 
-The Android emulator and Windows debug app passed native email sign-in, 15 business screens including invoice history, customer and supplier saves, and ledger reconciliation against `demo-nexu`. The startup fix and its regressions are included in the [public checkpoint](https://github.com/anandrajsharma21/NEXU/commit/92e76e27446ad347e08878c64d0d5fa9ce6ea983). [Test report](TEST_REPORT.md)
+The Android emulator and Windows debug app passed native email sign-in, 15 business screens including invoice history, customer and supplier saves, and ledger reconciliation against `demo-nexu`. The startup fix and its regressions are included in the [public checkpoint](https://github.com/anandrajsharma21/firmex/commit/92e76e27446ad347e08878c64d0d5fa9ce6ea983). [Test report](TEST_REPORT.md)
 
 ## Days 1–4
 
