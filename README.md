@@ -1,8 +1,8 @@
-# Firmex ERP
+# FIRMEX
 
 ### Enterprise Resource Planning & Business Management
 
-Firmex ERP is a multiplatform business management application for Indian businesses, built with Flutter and Firebase.
+FIRMEX is a multiplatform business management application designed for Indian businesses, built using Flutter and Firebase.
 
 - **Downloadable release:** NEXU v0.1.0 Beta 1
 - **Firmex status:** Development preview
@@ -129,7 +129,7 @@ npm --prefix functions run build
 
 ## Security
 
-NEXU uses Firebase Authentication, Firestore security rules, workspace isolation and role-based authorization mechanisms.
+FIRMEX uses Firebase Authentication, Firestore security rules, workspace isolation and role-based authorization mechanisms.
 
 Production and Beta Firebase environments are configured separately.
 
@@ -163,4 +163,4 @@ See the [LICENSE](LICENSE) file and [Third-Party Notices](THIRD_PARTY_NOTICES.md
 
 ---
 
-**NEXU — Connected Business Management**
+**FIRMEX — Connected Business Management**
