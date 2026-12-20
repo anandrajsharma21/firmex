@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_design_style.dart';
+import 'firmex_colors.dart';
 
 class AppPalette {
   final Color primary;
@@ -54,36 +55,36 @@ class AppPalette {
     }
   }
 
-  // LUXURY FINTECH — LIGHT
+  // FIRMEX — LIGHT
 
   static const luxuryLight = AppPalette(
-    primary: Color(0xFF5145E5),
-    onPrimary: Colors.white,
-    secondary: Color(0xFF8B5CF6),
-    background: Color(0xFFF5F4FA),
-    surface: Color(0xFFFFFFFF),
-    elevatedSurface: Color(0xFFECEAF8),
-    textPrimary: Color(0xFF17152B),
-    textSecondary: Color(0xFF646278),
-    border: Color(0xFFE2DFF0),
+    primary: FirmexColors.midnight,
+    onPrimary: FirmexColors.white,
+    secondary: FirmexColors.bronze,
+    background: FirmexColors.ivory,
+    surface: FirmexColors.white,
+    elevatedSurface: Color(0xFFF0ECE3),
+    textPrimary: FirmexColors.charcoal,
+    textSecondary: Color(0xFF535C67),
+    border: Color(0xFFDCD8CC),
     success: Color(0xFF047857),
     error: Color(0xFFDC2626),
     warning: Color(0xFFB45309),
     info: Color(0xFF2563EB),
   );
 
-  // LUXURY FINTECH — DARK
+  // FIRMEX — DARK
 
   static const luxuryDark = AppPalette(
-    primary: Color(0xFFA5B4FC),
-    onPrimary: Color(0xFF17152B),
-    secondary: Color(0xFF8B5CF6),
-    background: Color(0xFF090C15),
-    surface: Color(0xFF191D2E),
-    elevatedSurface: Color(0xFF242840),
-    textPrimary: Color(0xFFF8FAFC),
-    textSecondary: Color(0xFFA0A6BA),
-    border: Color(0xFF30354C),
+    primary: FirmexColors.champagne,
+    onPrimary: FirmexColors.charcoal,
+    secondary: FirmexColors.rose,
+    background: Color(0xFF0D1420),
+    surface: FirmexColors.charcoal,
+    elevatedSurface: FirmexColors.midnight,
+    textPrimary: FirmexColors.ivory,
+    textSecondary: FirmexColors.mutedOnMidnight,
+    border: Color(0xFF334052),
     success: Color(0xFF6EE7B7),
     error: Color(0xFFFDA4AF),
     warning: Color(0xFFFCD34D),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../../../app/router/app_routes.dart';
 import '../../../core/utils/app_validators.dart';
 import '../../../core/widgets/app_widgets.dart';
@@ -96,7 +97,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       title: 'Build your future.',
 
       subtitle:
-          'Create your NEXU account and take '
+          'Create your ${AppConstants.appName} account and take '
           'control of your business.',
 
       onBack: auth.isLoading ? null : () => context.go(AppRoutes.login),
@@ -214,8 +215,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             // CREATE ACCOUNT BUTTON
             AppButton(
               label: 'Create account',
-
-              type: AppButtonType.gradient,
 
               icon: Icons.arrow_forward_rounded,
 

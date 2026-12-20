@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../../../core/services/onboarding_service.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_theme_context.dart';
@@ -201,7 +201,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
             child: Text(
-              'nexu.',
+              AppConstants.appName,
               style: context.typography.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w800,
                 letterSpacing: -1.2,
@@ -226,7 +226,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget _buildPage(OnboardingPage page) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        Widget textContent = Column(
+        final textContent = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
 
           children: [
@@ -296,13 +296,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ],
         );
-
-        if (!context.reduceMotion) {
-          textContent = textContent
-              .animate()
-              .fadeIn(delay: 100.ms, duration: 400.ms)
-              .slideY(begin: 0.04, end: 0, duration: 450.ms);
-        }
 
         return SingleChildScrollView(
           padding: const EdgeInsets.symmetric(vertical: 8),
@@ -405,8 +398,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       children: [
         AppButton(
           label: _isLastPage ? 'Get started' : 'Continue',
-
-          type: AppButtonType.gradient,
 
           trailingIcon: Icons.arrow_forward_rounded,
 

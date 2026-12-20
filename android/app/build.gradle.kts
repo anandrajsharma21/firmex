@@ -55,13 +55,13 @@ android {
         create("production") {
             dimension = "environment"
             applicationId = "com.example.nexu"
-            manifestPlaceholders["nexuAppName"] = "NEXU"
+            manifestPlaceholders["nexuAppName"] = "Firmex"
         }
 
         create("beta") {
             dimension = "environment"
             applicationId = "com.example.nexu.beta"
-            manifestPlaceholders["nexuAppName"] = "NEXU Beta"
+            manifestPlaceholders["nexuAppName"] = "Firmex Beta"
         }
     }
 

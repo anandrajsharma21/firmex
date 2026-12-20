@@ -104,8 +104,6 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             AppButton(
               label: 'Send reset link',
 
-              type: AppButtonType.gradient,
-
               trailingIcon: Icons.send_outlined,
 
               isLoading: auth.isLoading,

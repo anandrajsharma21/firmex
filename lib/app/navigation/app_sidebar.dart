@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/localization/app_strings.dart';
-import '../../core/theme/app_theme_context.dart';
+import '../../core/security/app_permission.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/firmex_colors.dart';
 import '../../core/widgets/app_logo.dart';
-
+import '../../features/workspace/presentation/providers/workspace_provider.dart';
 import '../router/app_routes.dart';
 import 'navigation_destination.dart';
 
@@ -13,133 +15,150 @@ class AppSidebar extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
   final bool expanded;
+  final VoidCallback? onToggleExpanded;
+  final bool showModuleShortcuts;
 
   const AppSidebar({
     super.key,
     required this.selectedIndex,
     required this.onDestinationSelected,
     this.expanded = true,
+    this.onToggleExpanded,
+    this.showModuleShortcuts = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final destinations = NexuNavigationDestination.destinations;
     final strings = AppStrings.of(context);
+    final typography = Theme.of(context).textTheme;
 
-    return Container(
-      width: expanded ? 240 : 80,
-
-      decoration: BoxDecoration(
-        color: context.colors.surface,
-
-        border: BorderDirectional(
-          end: BorderSide(color: context.colors.outlineVariant),
-        ),
-      ),
-
-      child: SafeArea(
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            const SizedBox(height: AppSpacing.xl),
-
-            Padding(
-              padding: const EdgeInsets.all(12),
-
-              child: Row(
-                mainAxisAlignment: expanded
-                    ? MainAxisAlignment.start
-                    : MainAxisAlignment.center,
-
-                children: [
-                  const AppLogo(size: 42, showShadow: false),
-
-                  if (expanded) ...[
-                    const SizedBox(width: 12),
-
-                    Flexible(
-                      child: Text(
-                        'nexu.',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.typography.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
-                        ),
+    return Material(
+      color: FirmexColors.midnight,
+      child: SizedBox(
+        width: expanded ? 240 : 80,
+        child: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.all(AppSpacing.sm),
+            children: [
+              const SizedBox(height: AppSpacing.sm),
+              if (expanded)
+                Row(
+                  children: [
+                    const AppLogo(size: 36, showShadow: false),
+                    const SizedBox(width: AppSpacing.xs),
+                    const Expanded(
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: AppWordmark(onDark: true, height: 15),
                       ),
                     ),
+                    if (onToggleExpanded != null) _toggleButton(),
                   ],
-                ],
-              ),
-            ),
-
-            const SizedBox(height: AppSpacing.lg),
-
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (expanded)
-                    Padding(
-                      padding: const EdgeInsets.all(12),
-
-                      child: Text(
-                        strings.text(AppText.workspace),
-
-                        style: context.typography.labelSmall?.copyWith(
-                          color: context.secondaryText,
-                          letterSpacing: 1.5,
-                        ),
-                      ),
+                )
+              else ...[
+                const Center(child: AppLogo(size: 36, showShadow: false)),
+                if (onToggleExpanded != null) Center(child: _toggleButton()),
+              ],
+              const SizedBox(height: AppSpacing.lg),
+              if (expanded)
+                Padding(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: Text(
+                    strings.text(AppText.workspace),
+                    style: typography.labelMedium?.copyWith(
+                      color: FirmexColors.mutedOnMidnight,
                     ),
-
-                  ...List.generate(destinations.length, (index) {
-                    final item = destinations[index];
-
-                    return _SidebarItem(
-                      label: strings.text(item.label),
-
-                      icon: selectedIndex == index
-                          ? item.selectedIcon
-                          : item.icon,
-
-                      selected: selectedIndex == index,
-
-                      expanded: expanded,
-
-                      onTap: () {
-                        onDestinationSelected(index);
-                      },
-                    );
-                  }),
-                ],
+                  ),
+                ),
+              for (final (index, item) in destinations.indexed)
+                _SidebarItem(
+                  label: strings.text(item.label),
+                  icon: selectedIndex == index ? item.selectedIcon : item.icon,
+                  selected: selectedIndex == index,
+                  expanded: expanded,
+                  onTap: () => onDestinationSelected(index),
+                ),
+              if (expanded && showModuleShortcuts) const _WorkspaceShortcuts(),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                child: Divider(color: FirmexColors.outlineOnMidnight),
               ),
-            ),
-
-            const Divider(),
-
-            Padding(
-              padding: const EdgeInsets.all(10),
-
-              child: _SidebarItem(
+              _SidebarItem(
                 label: strings.text(AppText.appearance),
-
                 icon: Icons.palette_outlined,
-
                 selected: false,
-
                 expanded: expanded,
-
-                onTap: () {
-                  context.push(AppRoutes.appearance);
-                },
+                onTap: () => context.push(AppRoutes.appearance),
               ),
-            ),
-
-            const SizedBox(height: 12),
-          ],
+            ],
+          ),
         ),
       ),
+    );
+  }
+
+  Widget _toggleButton() {
+    return IconButton(
+      tooltip: expanded ? 'Collapse sidebar' : 'Expand sidebar',
+      onPressed: onToggleExpanded,
+      color: FirmexColors.mutedOnMidnight,
+      focusColor: FirmexColors.champagne.withValues(alpha: 0.24),
+      hoverColor: FirmexColors.ivory.withValues(alpha: 0.12),
+      icon: Icon(expanded ? Icons.menu_open_rounded : Icons.menu_rounded),
+    );
+  }
+}
+
+class _WorkspaceShortcuts extends ConsumerWidget {
+  const _WorkspaceShortcuts();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    const shortcuts = [
+      (
+        AppPermission.viewPurchases,
+        AppRoutes.purchases,
+        Icons.shopping_cart_outlined,
+        'Purchases',
+      ),
+      (
+        AppPermission.viewCustomers,
+        AppRoutes.customers,
+        Icons.people_outline,
+        'Customers',
+      ),
+      (
+        AppPermission.viewSuppliers,
+        AppRoutes.suppliers,
+        Icons.local_shipping_outlined,
+        'Suppliers',
+      ),
+      (
+        AppPermission.cancelInvoice,
+        AppRoutes.invoices,
+        Icons.receipt_long_outlined,
+        'Invoices',
+      ),
+      (
+        AppPermission.viewFinance,
+        AppRoutes.reports,
+        Icons.bar_chart_outlined,
+        'Reports',
+      ),
+    ];
+    return Column(
+      children: [
+        for (final (permission, route, icon, label) in shortcuts)
+          if (ref.watch(hasPermissionProvider(permission)))
+            _SidebarItem(
+              label: label,
+              icon: icon,
+              selected: false,
+              expanded: true,
+              onTap: () => context.push(route),
+            ),
+      ],
     );
   }
 }
@@ -161,55 +180,50 @@ class _SidebarItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? context.primary : context.secondaryText;
+    final color = selected ? FirmexColors.champagne : FirmexColors.ivory;
+    const radius = BorderRadius.all(Radius.circular(AppSpacing.radiusMd));
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
-
+      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
       child: Tooltip(
         message: label,
-
-        child: Material(
-          color: selected
-              ? context.primary.withValues(alpha: 0.10)
-              : Colors.transparent,
-
-          borderRadius: BorderRadius.circular(16),
-
-          child: InkWell(
-            onTap: onTap,
-
-            borderRadius: BorderRadius.circular(16),
-
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 12),
-
-              child: Row(
-                mainAxisAlignment: expanded
-                    ? MainAxisAlignment.start
-                    : MainAxisAlignment.center,
-
-                children: [
-                  Icon(icon, color: color, size: 24),
-
-                  if (expanded) ...[
-                    const SizedBox(width: 14),
-
-                    Expanded(
-                      child: Text(
-                        label,
-
-                        style: TextStyle(
-                          color: color,
-
-                          fontWeight: selected
-                              ? FontWeight.w700
-                              : FontWeight.w500,
+        excludeFromSemantics: true,
+        child: Semantics(
+          selected: selected,
+          label: expanded ? null : label,
+          child: Ink(
+            decoration: BoxDecoration(
+              color: selected ? color.withValues(alpha: 0.12) : null,
+              borderRadius: radius,
+            ),
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: radius,
+              focusColor: FirmexColors.champagne.withValues(alpha: 0.24),
+              hoverColor: FirmexColors.ivory.withValues(alpha: 0.10),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: Row(
+                    mainAxisAlignment: expanded
+                        ? MainAxisAlignment.start
+                        : MainAxisAlignment.center,
+                    children: [
+                      Icon(icon, color: color, size: 22),
+                      if (expanded) ...[
+                        const SizedBox(width: AppSpacing.md),
+                        Expanded(
+                          child: Text(
+                            label,
+                            style: Theme.of(context).textTheme.labelMedium
+                                ?.copyWith(color: color),
+                          ),
                         ),
-                      ),
-                    ),
-                  ],
-                ],
+                      ],
+                    ],
+                  ),
+                ),
               ),
             ),
           ),

@@ -2,15 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../../../app/router/app_routes.dart';
 import '../../../core/constants/feature_availability.dart';
+import '../../../core/security/app_permission.dart';
 import '../../../core/theme/app_theme_context.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_widgets.dart';
 
 import '../../finance/domain/utils/money_utils.dart';
 import '../../finance/presentation/providers/finance_provider.dart';
+import '../../workspace/presentation/providers/workspace_provider.dart';
 import '../../workspace/presentation/widgets/workspace_switcher.dart';
+import 'widgets/dashboard_finance_overview.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
@@ -18,10 +22,13 @@ class DashboardScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final scope = ref.watch(financeScopeProvider);
+    final canOpenInvoices =
+        FeatureAvailability.showDevelopmentModules &&
+        ref.watch(hasPermissionProvider(AppPermission.cancelInvoice));
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'nexu.',
+          'Dashboard',
 
           style: context.typography.headlineSmall?.copyWith(
             color: context.primary,
@@ -52,18 +59,48 @@ class DashboardScreen extends ConsumerWidget {
 
               children: [
                 Text(
-                  'Welcome to NEXU',
+                  'Welcome to ${AppConstants.appName}',
                   style: context.typography.headlineLarge,
                 ),
                 const SizedBox(height: AppSpacing.lg),
 
-                WorkspaceSwitcher(
-                  onCreateWorkspace: () =>
-                      context.push(AppRoutes.workspaceCreate),
-                  onWorkspaceChanged: (_) => context.go(AppRoutes.workspace),
+                Wrap(
+                  spacing: AppSpacing.lg,
+                  runSpacing: AppSpacing.sm,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    WorkspaceSwitcher(
+                      onCreateWorkspace: () =>
+                          context.push(AppRoutes.workspaceCreate),
+                      onWorkspaceChanged: (_) =>
+                          context.go(AppRoutes.workspace),
+                    ),
+                    if (canOpenInvoices)
+                      FilledButton.icon(
+                        onPressed: () => context.push(AppRoutes.invoices),
+                        icon: const Icon(Icons.receipt_long_outlined),
+                        label: const Text('Invoices'),
+                      ),
+                  ],
                 ),
 
                 const SizedBox(height: AppSpacing.xl),
+                if (scope != null) ...[
+                  Text(
+                    'Financial overview',
+                    style: context.typography.titleLarge,
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+                  DashboardFinanceOverview(
+                    key: ValueKey(scope),
+                    scope: scope,
+                    onOpenFinance: () => context.go(AppRoutes.finance),
+                    onOpenReports: FeatureAvailability.showDevelopmentModules
+                        ? () => context.push(AppRoutes.reports)
+                        : null,
+                  ),
+                  const SizedBox(height: AppSpacing.xl),
+                ],
                 Text('Business modules', style: context.typography.titleLarge),
                 const SizedBox(height: AppSpacing.lg),
 

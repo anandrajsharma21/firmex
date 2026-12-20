@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../../../core/localization/language_picker.dart';
 import '../../../app/router/app_routes.dart';
 import '../../../core/utils/app_validators.dart';
@@ -162,8 +163,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             AppButton(
               label: 'Sign in',
 
-              type: AppButtonType.gradient,
-
               icon: Icons.login_rounded,
 
               isLoading: auth.isLoginLoading,
@@ -186,7 +185,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
               children: [
                 Text(
-                  'New to NEXU?',
+                  'New to ${AppConstants.appName}?',
 
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: colors.onSurfaceVariant,

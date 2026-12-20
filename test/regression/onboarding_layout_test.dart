@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nexu/core/widgets/app_button.dart';
 import 'package:nexu/features/onboarding/presentation/onboarding_screen.dart';
 
 void main() {
@@ -20,6 +21,20 @@ void main() {
           theme: ThemeData.dark(),
           home: OnboardingScreen(onFinished: () {}),
         ),
+      );
+      expect(
+        find.ancestor(
+          of: find.text('SMART FINANCE'),
+          matching: find.descendant(
+            of: find.byType(OnboardingScreen),
+            matching: find.byType(FadeTransition),
+          ),
+        ),
+        findsNothing,
+      );
+      expect(
+        tester.widget<AppButton>(find.byType(AppButton)).type,
+        AppButtonType.primary,
       );
       await tester.pumpAndSettle();
       expect(find.text('₹4,82,500'), findsNothing);

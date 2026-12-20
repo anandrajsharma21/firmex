@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../theme/app_theme_context.dart';
 
-enum AppButtonType { primary, secondary, outlined, text, danger, gradient }
+enum AppButtonType { primary, secondary, outlined, text, danger }
 
 class AppButton extends StatelessWidget {
   final String label;
@@ -98,9 +98,6 @@ class AppButton extends StatelessWidget {
           ),
           child: child,
         );
-
-      case AppButtonType.gradient:
-        button = _buildGradientButton(context, child);
     }
 
     return ConstrainedBox(
@@ -109,66 +106,6 @@ class AppButton extends StatelessWidget {
         minWidth: isFullWidth ? double.infinity : 0,
       ),
       child: button,
-    );
-  }
-
-  Widget _buildGradientButton(BuildContext context, Widget child) {
-    final colors = context.colors;
-
-    final enabled = _action != null;
-
-    final shape = context.theme.filledButtonTheme.style?.shape?.resolve(
-      <WidgetState>{},
-    );
-
-    final radius = shape is RoundedRectangleBorder
-        ? shape.borderRadius.resolve(Directionality.of(context))
-        : BorderRadius.circular(20);
-
-    final isNeutral =
-        colors.primary.r == colors.primary.g &&
-        colors.primary.g == colors.primary.b;
-
-    final gradientColors = isNeutral
-        ? [colors.primary, colors.primary]
-        : [const Color(0xFF5145E5), const Color(0xFF4338CA)];
-
-    final foreground = isNeutral ? colors.onPrimary : Colors.white;
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: enabled ? null : colors.outline,
-        gradient: enabled
-            ? LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: gradientColors,
-              )
-            : null,
-        borderRadius: radius,
-        boxShadow: enabled && !isNeutral
-            ? [
-                BoxShadow(
-                  color: colors.primary.withValues(alpha: 0.18),
-                  blurRadius: 18,
-                  offset: const Offset(0, 6),
-                ),
-              ]
-            : null,
-      ),
-      child: FilledButton(
-        onPressed: _action,
-        style: FilledButton.styleFrom(
-          backgroundColor: Colors.transparent,
-          disabledBackgroundColor: Colors.transparent,
-          foregroundColor: foreground,
-          disabledForegroundColor: colors.onSurfaceVariant,
-          shadowColor: Colors.transparent,
-          elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: radius),
-        ),
-        child: child,
-      ),
     );
   }
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## Firmex development preview
+
+- Integrated the approved FX logo and launcher artwork for Android, Windows, web, iOS and macOS.
+- Added a responsive dashboard with workspace-scoped income, expenses and net cash flow, recent transactions, and permission-aware desktop shortcuts.
+- Verified the public build source with Flutter analysis and 426 Flutter tests.
+
 ## 14 December 2026 — Public release preparation
 
 - Updated Firestore rules test dependencies to Firebase 13.5.0 and gRPC 1.14.7. The fresh test dependency audit reported zero findings.
