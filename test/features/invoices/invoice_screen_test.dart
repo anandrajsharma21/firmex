@@ -42,6 +42,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('GSTR-2B statement review'), findsOneWidget);
     expect(find.text('Purchase comparison pending · 1'), findsOneWidget);
+    await tester.tap(find.text('B2B statement tax totals'));
+    await tester.pumpAndSettle();
+    expect(find.text('CGST · ₹9.00'), findsOneWidget);
+    expect(find.text('SGST/UTGST · ₹9.00'), findsOneWidget);
     await tester.tap(find.text('Save review CSV'));
     await tester.pumpAndSettle();
     expect(picker.savedName, 'NEXU-GSTR-2B-statement-122026.csv');

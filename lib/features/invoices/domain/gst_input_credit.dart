@@ -226,6 +226,22 @@ Map<InputCreditFollowUp, int> inputCreditReviewSummary(
   return counts;
 }
 
+Map<String, BigInt> inputCreditStatementTaxTotals(
+  InputCreditStatement statement,
+) {
+  final totals = {
+    for (final head in inputCreditTaxHeads.keys) head: BigInt.zero,
+  };
+  for (final bill in statement.bills) {
+    final heads = bill['taxHeads'] as Map<String, int>?;
+    if (heads == null) continue;
+    for (final head in inputCreditTaxHeads.keys) {
+      totals[head] = totals[head]! + BigInt.from(heads[head] ?? 0);
+    }
+  }
+  return totals;
+}
+
 String inputCreditReviewCsv(
   InputCreditStatement statement, [
   List<Map>? matches,

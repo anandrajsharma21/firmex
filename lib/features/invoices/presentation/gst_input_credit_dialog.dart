@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/widgets/app_widgets.dart';
+import '../../finance/domain/utils/money_utils.dart';
 import '../domain/gst_input_credit.dart';
 
 class GstInputCreditDialog extends StatelessWidget {
@@ -19,6 +20,7 @@ class GstInputCreditDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final period = statement.period;
     final billCount = statement.bills.length;
+    final taxTotals = inputCreditStatementTaxTotals(statement);
     return AppFormDialog(
       title: statementOnly
           ? 'GSTR-2B statement review'
@@ -43,6 +45,22 @@ class GstInputCreditDialog extends StatelessWidget {
           const Text(
             'Verify the supplier invoice and eligibility before claiming credit.',
           ),
+          if (billCount != 0)
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              childrenPadding: const EdgeInsets.only(bottom: 12),
+              expandedCrossAxisAlignment: CrossAxisAlignment.start,
+              title: const Text('B2B statement tax totals'),
+              children: [
+                for (final head in inputCreditTaxHeads.entries)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text(
+                      '${head.value} · ${MoneyUtils.formatRupees(taxTotals[head.key]!)}',
+                    ),
+                  ),
+              ],
+            ),
           const SizedBox(height: 16),
           for (final item in InputCreditFollowUp.values)
             if (summary[item] case final count?)

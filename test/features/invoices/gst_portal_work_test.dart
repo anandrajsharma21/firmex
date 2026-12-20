@@ -179,6 +179,12 @@ void main() {
     });
     final local = inputCreditReviewCsv(statement);
     expect(local, contains('"Purchase comparison pending"'));
+    expect(inputCreditStatementTaxTotals(statement), {
+      'igst': BigInt.zero,
+      'cgst': BigInt.from(900),
+      'sgst': BigInt.from(900),
+      'cess': BigInt.zero,
+    });
     expect(local, isNot(contains('Purchase not matched')));
     expect(local, contains('"0.00","9.00","9.00","0.00"'));
     expect(() => inputCreditReviewCsv(statement, []), throwsStateError);

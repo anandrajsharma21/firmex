@@ -24,6 +24,8 @@ Under **Invoices → GST reports → Match GSTR-2B purchases**, import the porta
 
 Use **Review GSTR-2B file** to inspect the statement on your device. This action stays available when invoice history is unavailable. The CSV includes the portal tax heads and marks purchase comparison as pending. The file stays on the device and the review makes no writes.
 
+Expand **B2B statement tax totals** to check the imported IGST, CGST, SGST/UTGST and cess before exporting. The totals cover the B2B bills shown in the review.
+
 ## Ledger account names
 
 Owners and admins can rename accounts under **Accounting → Chart of accounts and trial balance**. Journal entries continue to use the same account IDs and classifications. The new name appears in the trial balance and is included in the owner’s Finance export.
