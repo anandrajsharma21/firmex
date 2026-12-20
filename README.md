@@ -1,4 +1,4 @@
-# NEXU
+# FIRMEX
 
 ### Enterprise Resource Planning & Business Management
 
