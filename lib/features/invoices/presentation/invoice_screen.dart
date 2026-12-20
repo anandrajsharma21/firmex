@@ -23,6 +23,7 @@ import '../domain/gst_return_review.dart';
 import '../domain/gstr1_offline_csv.dart';
 import '../domain/gstr3b_outward_csv.dart';
 import 'gst_invoice_dialog.dart';
+import 'gst_input_credit_dialog.dart';
 import 'gst_portal_dialog.dart';
 
 enum _GstRegisterReport { outward, review, hsnB2b, hsnB2c, documents, gstr3b }
@@ -229,7 +230,7 @@ class _InvoiceHistoryState extends ConsumerState<_InvoiceHistory> {
     }
   }
 
-  Future<void> _reviewInputCredit() async {
+  Future<void> _reviewInputCredit({bool comparePurchases = true}) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
@@ -247,7 +248,8 @@ class _InvoiceHistoryState extends ConsumerState<_InvoiceHistory> {
         bytes.add(chunk);
       }
       final statement = readGstr2b(utf8.decode(bytes.takeBytes()));
-      if (statement.bills.isEmpty) {
+      if (statement.bills.isEmpty &&
+          (comparePurchases || statement.otherSections.isEmpty)) {
         if (mounted) {
           AppSnackbar.info(context, 'No B2B bills in this statement.');
         }
@@ -256,8 +258,12 @@ class _InvoiceHistoryState extends ConsumerState<_InvoiceHistory> {
       if (!mounted) return;
       final repository = ref.read(inventoryRepositoryProvider);
       final client = FirebaseCallableClient();
-      final matches = <Map>[];
-      for (var start = 0; start < statement.bills.length; start += 50) {
+      final matches = comparePurchases ? <Map>[] : null;
+      for (
+        var start = 0;
+        matches != null && start < statement.bills.length;
+        start += 50
+      ) {
         repository.check(widget.scope);
         final rows = statement.bills
             .skip(start)
@@ -267,6 +273,7 @@ class _InvoiceHistoryState extends ConsumerState<_InvoiceHistory> {
                 for (final key in [
                   'supplierGstin',
                   'number',
+                  'billDate',
                   'totalMinor',
                   'taxMinor',
                 ])
@@ -280,10 +287,53 @@ class _InvoiceHistoryState extends ConsumerState<_InvoiceHistory> {
         });
         if (!mounted) return;
         repository.check(widget.scope);
-        matches.addAll((result as List).cast<Map>());
+        final batch = (result as List).cast<Map>();
+        if (batch.length != rows.length) {
+          throw const FormatException(
+            'The purchase review is incomplete. Try again.',
+          );
+        }
+        matches.addAll(batch);
       }
+      if (!mounted) return;
+      repository.check(widget.scope);
+      final summary = inputCreditReviewSummary(statement, matches);
+      final scope = widget.scope;
+      final save = await showDialog<bool>(
+        context: context,
+        builder: (context) => Consumer(
+          builder: (context, ref, _) {
+            if (ref.watch(inventoryScopeProvider) != scope ||
+                !ref.watch(
+                  hasPermissionProvider(AppPermission.cancelInvoice),
+                )) {
+              return AlertDialog(
+                title: const Text('Invoice access changed'),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('Close'),
+                  ),
+                ],
+              );
+            }
+            return GstInputCreditDialog(
+              statement: statement,
+              summary: summary,
+              statementOnly: !comparePurchases,
+            );
+          },
+        ),
+      );
+      if (!mounted ||
+          save != true ||
+          !ref.read(hasPermissionProvider(AppPermission.cancelInvoice))) {
+        return;
+      }
+      repository.check(widget.scope);
       await FilePicker.saveFile(
-        fileName: 'NEXU-GSTR-2B-review-${statement.period}.csv',
+        fileName:
+            'NEXU-GSTR-2B-${comparePurchases ? 'review' : 'statement'}-${statement.period}.csv',
         mimeType: 'text/csv',
         bytes: utf8.encode(inputCreditReviewCsv(statement, matches)),
       );
@@ -306,6 +356,26 @@ class _InvoiceHistoryState extends ConsumerState<_InvoiceHistory> {
       if (mounted) setState(() => _busy = false);
     }
   }
+
+  Widget _invoiceHistoryStatus(Widget status) => Center(
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          OutlinedButton.icon(
+            onPressed: _busy
+                ? null
+                : () => _reviewInputCredit(comparePurchases: false),
+            icon: const Icon(Icons.upload_file_outlined),
+            label: const Text('Review GSTR-2B file'),
+          ),
+          const SizedBox(height: 16),
+          status,
+        ],
+      ),
+    ),
+  );
 
   Future<void> _exportGstRegister({
     _GstRegisterReport report = _GstRegisterReport.outward,
@@ -631,9 +701,10 @@ class _InvoiceHistoryState extends ConsumerState<_InvoiceHistory> {
     return ref
         .watch(provider)
         .when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, _) => SingleChildScrollView(
-            child: AppErrorState(
+          loading: () =>
+              _invoiceHistoryStatus(const CircularProgressIndicator()),
+          error: (_, _) => _invoiceHistoryStatus(
+            AppErrorState(
               title: 'Invoices unavailable',
               onRetry: () => ref.invalidate(provider),
             ),
@@ -772,6 +843,11 @@ class _InvoiceHistoryState extends ConsumerState<_InvoiceHistory> {
                             PopupMenuItem(
                               value: _reviewInputCredit,
                               child: const Text('Match GSTR-2B purchases'),
+                            ),
+                            PopupMenuItem(
+                              value: () =>
+                                  _reviewInputCredit(comparePurchases: false),
+                              child: const Text('Review GSTR-2B file'),
                             ),
                             PopupMenuItem(
                               value: () => _exportGstRegister(

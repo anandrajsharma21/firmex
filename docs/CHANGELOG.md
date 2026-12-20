@@ -5,6 +5,9 @@
 - Integrated the approved FX logo and launcher artwork for Android, Windows, web, iOS and macOS.
 - Added a responsive dashboard with workspace-scoped income, expenses and net cash flow, recent transactions, and permission-aware desktop shortcuts.
 - Verified the public build source with Flutter analysis and 426 Flutter tests.
+- Added local GSTR-2B statement totals, supplier invoice date matching, and validation of invoice snapshots before creating GST portal request files.
+- Added ledger account renaming with stable account IDs and export names.
+- Updated public links for the firmex repository and identified the original NEXU Beta 1 packages in the release notes.
 
 ## 14 December 2026 — Public release preparation
 

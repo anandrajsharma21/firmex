@@ -14,10 +14,10 @@ These archives are from the original NEXU Beta 1 preview. The Firmex branding is
 
 | Platform | Download |
 |---|---|
-| Android | [Signed APK](https://github.com/anandrajsharma21/NEXU/releases/download/v0.1.0-beta.1/NEXU-Beta-Android.apk) |
-| Windows | [Desktop application](https://github.com/anandrajsharma21/NEXU/releases/download/v0.1.0-beta.1/NEXU-Beta-Windows.zip) |
-| Web | [Web package](https://github.com/anandrajsharma21/NEXU/releases/download/v0.1.0-beta.1/NEXU-Beta-Web.zip) |
-| Integrity | [SHA256 checksums](https://github.com/anandrajsharma21/NEXU/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) |
+| Android | [Signed APK](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/NEXU-Beta-Android.apk) |
+| Windows | [Desktop application](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/NEXU-Beta-Windows.zip) |
+| Web | [Web package](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/NEXU-Beta-Web.zip) |
+| Integrity | [SHA256 checksums](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) |
 
 ## Core Modules
 
@@ -155,7 +155,7 @@ See [SECURITY.md](SECURITY.md) for security reporting information.
 
 ## Feedback
 
-Report bugs, feature requests and suggestions through [GitHub Issues](https://github.com/anandrajsharma21/NEXU/issues).
+Report bugs, feature requests and suggestions through [GitHub Issues](https://github.com/anandrajsharma21/firmex/issues).
 
 ## License
 
