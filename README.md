@@ -2,7 +2,7 @@
 
 ### Enterprise Resource Planning & Business Management
 
-NEXU is a multiplatform business management application designed for Indian businesses, built using Flutter and Firebase.
+FIRMEX is a multiplatform business management application designed for Indian businesses, built using Flutter and Firebase.
 
 **Release:** v0.1.0 Beta 1  
 **Status:** Public Beta Preview  
@@ -127,7 +127,7 @@ npm --prefix functions run build
 
 ## Security
 
-NEXU uses Firebase Authentication, Firestore security rules, workspace isolation and role-based authorization mechanisms.
+FIRMEX uses Firebase Authentication, Firestore security rules, workspace isolation and role-based authorization mechanisms.
 
 Production and Beta Firebase environments are configured separately.
 
@@ -161,4 +161,4 @@ See the [LICENSE](LICENSE) file and [Third-Party Notices](THIRD_PARTY_NOTICES.md
 
 ---
 
-**NEXU — Connected Business Management**
+**FIRMEX — Connected Business Management**
