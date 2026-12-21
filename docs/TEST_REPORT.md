@@ -1,5 +1,11 @@
 # Test report
 
+## Firmex Beta 1.0.0 (build 5)
+
+The [published packages](https://github.com/anandrajsharma21/firmex/releases/tag/v0.1.0-beta.1) passed archive and checksum verification. The signed Android app installed on a Pixel 10 Pro emulator, opened the test workspace and exported two imported GSTR-2B bills through the system file picker. The CSV preserved ₹9.00 each for CGST and SGST and ₹12.00 for IGST. The app returned to Dashboard during one review attempt and after saving. Physical phone testing remains open.
+
+The Windows ZIP launched Firmex ERP 1.0.0+5. The web ZIP displayed onboarding in Chrome and Edge. Signed-in workflows on those two packages remain unverified.
+
 ## 18 December 2026 localization and local GST checks
 
 The public candidate passed 21 focused tests. Coverage includes language preference persistence, all 37 languages in 320 dp and 1280 dp navigation at 2.0× text scale, layout direction, GST request data and invoice UI. The Android and Windows debug apps opened 15 business screens, opened the IRP and e-way bill dialogs for a seeded registered buyer, checked required fields, and switched to Urdu and back. The Windows app passed Google's mock credential handoff against the Firebase Auth emulator. The Android mock credential request returned a network error. Live provider acceptance and real Google account selection still require designated test environments.

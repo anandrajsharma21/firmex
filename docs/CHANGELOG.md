@@ -1,5 +1,10 @@
 # Changelog
 
+## Firmex Beta 1.0.0 (build 5)
+
+- Published the [signed Android APK, Windows ZIP, web ZIP and checksums](https://github.com/anandrajsharma21/firmex/releases/tag/v0.1.0-beta.1).
+- Added standalone GSTR-2B statement review and CSV export for workspace owners and admins.
+
 ## Firmex development preview
 
 - Integrated the approved FX logo and launcher artwork for Android, Windows, web, iOS and macOS.
