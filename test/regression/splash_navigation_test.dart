@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/features/splash/presentation/splash_screen.dart';
+import 'package:firmex/features/splash/presentation/splash_screen.dart';
 
 void main() {
   testWidgets('splash advances once when it remains current', (tester) async {

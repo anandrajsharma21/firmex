@@ -2,10 +2,10 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/features/invoices/domain/gst_input_credit.dart';
-import 'package:nexu/features/invoices/domain/gst_portal_request.dart';
-import 'package:nexu/features/invoices/domain/gst_return_review.dart';
-import 'package:nexu/features/invoices/presentation/gst_input_credit_dialog.dart';
+import 'package:firmex/features/invoices/domain/gst_input_credit.dart';
+import 'package:firmex/features/invoices/domain/gst_portal_request.dart';
+import 'package:firmex/features/invoices/domain/gst_return_review.dart';
+import 'package:firmex/features/invoices/presentation/gst_input_credit_dialog.dart';
 
 void main() {
   final line = {

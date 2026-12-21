@@ -100,7 +100,7 @@ export function requireCurrency(
     3
   );
 
-  // NEXU MVP supports INR only.
+  // Firmex MVP supports INR only.
   if (currency !== "INR") {
     throw new HttpsError(
       "invalid-argument",

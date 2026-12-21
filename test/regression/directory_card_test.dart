@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/core/widgets/app_directory_card.dart';
+import 'package:firmex/core/widgets/app_directory_card.dart';
 
 void main() {
   testWidgets('directory actions fit next to long contact details at 2x', (

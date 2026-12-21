@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/core/widgets/app_button.dart';
-import 'package:nexu/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:firmex/core/widgets/app_button.dart';
+import 'package:firmex/features/onboarding/presentation/onboarding_screen.dart';
 
 void main() {
   testWidgets(

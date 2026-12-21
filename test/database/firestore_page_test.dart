@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:nexu/core/database/models/firestore_page.dart';
+import 'package:firmex/core/database/models/firestore_page.dart';
 
 void main() {
   group('FirestorePage', () {

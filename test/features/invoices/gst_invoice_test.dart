@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/features/invoices/domain/gst_register_csv.dart';
-import 'package:nexu/features/invoices/domain/invoice_pdf.dart';
-import 'package:nexu/features/invoices/presentation/gst_invoice_dialog.dart';
+import 'package:firmex/features/invoices/domain/gst_register_csv.dart';
+import 'package:firmex/features/invoices/domain/invoice_pdf.dart';
+import 'package:firmex/features/invoices/presentation/gst_invoice_dialog.dart';
 
 void main() {
   for (final brightness in Brightness.values) {

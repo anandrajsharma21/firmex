@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/core/services/firebase_environment.dart';
+import 'package:firmex/core/services/firebase_environment.dart';
 
 void main() {
   for (final (platform, usesHttp) in [

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/features/suppliers/domain/models/supplier.dart';
+import 'package:firmex/features/suppliers/domain/models/supplier.dart';
 
 void main() {
   final now = DateTime.utc(2026, 12, 8);

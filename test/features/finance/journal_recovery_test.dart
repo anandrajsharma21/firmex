@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/core/services/firebase_callable_client.dart';
-import 'package:nexu/features/finance/presentation/journal_screen.dart';
-import 'package:nexu/features/finance/presentation/providers/finance_provider.dart';
-import 'package:nexu/features/inventory/data/inventory_repository.dart';
-import 'package:nexu/features/inventory/presentation/inventory_provider.dart';
+import 'package:firmex/core/services/firebase_callable_client.dart';
+import 'package:firmex/features/finance/presentation/journal_screen.dart';
+import 'package:firmex/features/finance/presentation/providers/finance_provider.dart';
+import 'package:firmex/features/inventory/data/inventory_repository.dart';
+import 'package:firmex/features/inventory/presentation/inventory_provider.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 

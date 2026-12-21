@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:nexu/features/finance/data/constants/finance_firestore_paths.dart';
-import 'package:nexu/features/finance/data/models/financial_account.dart';
-import 'package:nexu/features/finance/data/models/financial_transaction.dart';
-import 'package:nexu/features/finance/data/models/transaction_category.dart';
-import 'package:nexu/features/finance/domain/enums/financial_account_type.dart';
-import 'package:nexu/features/finance/domain/enums/transaction_type.dart';
-import 'package:nexu/features/finance/domain/enums/transaction_status.dart';
-import 'package:nexu/features/finance/domain/utils/money_utils.dart';
+import 'package:firmex/features/finance/data/constants/finance_firestore_paths.dart';
+import 'package:firmex/features/finance/data/models/financial_account.dart';
+import 'package:firmex/features/finance/data/models/financial_transaction.dart';
+import 'package:firmex/features/finance/data/models/transaction_category.dart';
+import 'package:firmex/features/finance/domain/enums/financial_account_type.dart';
+import 'package:firmex/features/finance/domain/enums/transaction_type.dart';
+import 'package:firmex/features/finance/domain/enums/transaction_status.dart';
+import 'package:firmex/features/finance/domain/utils/money_utils.dart';
 
 void main() {
   final now = DateTime.utc(2026, 12, 7);

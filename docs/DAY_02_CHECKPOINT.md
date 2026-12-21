@@ -19,6 +19,6 @@ Local commands (PowerShell):
 - node --test functions/test/inventory.balance.test.cjs functions/test/inventory.validation.test.cjs
 - npm.cmd --prefix firestore-tests ci
 - firebase.cmd emulators:exec --project demo-nexu --only auth,firestore,functions "npm.cmd --prefix firestore-tests test && node --test functions/test/inventory.callable.test.cjs"
-- flutter run --dart-define=NEXU_FIREBASE_EMULATOR=true (with emulators running separately)
+- flutter run --dart-define=FIRMEX_FIREBASE_EMULATOR=true (with emulators running separately)
 
 Do not mark Day 2 verified until gates pass. No production deployment without approval.

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/core/security/app_permission.dart';
-import 'package:nexu/features/inventory/presentation/inventory_provider.dart';
-import 'package:nexu/features/inventory/presentation/inventory_screen.dart';
-import 'package:nexu/features/workspace/presentation/providers/workspace_provider.dart';
+import 'package:firmex/core/security/app_permission.dart';
+import 'package:firmex/features/inventory/presentation/inventory_provider.dart';
+import 'package:firmex/features/inventory/presentation/inventory_screen.dart';
+import 'package:firmex/features/workspace/presentation/providers/workspace_provider.dart';
 
 void main() {
   testWidgets('stock valuation includes default and named warehouse balances', (

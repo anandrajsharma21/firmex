@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/core/services/firebase_callable_client.dart';
-import 'package:nexu/core/utils/india_business_time.dart';
-import 'package:nexu/features/finance/data/models/transaction_category.dart';
-import 'package:nexu/features/finance/domain/enums/transaction_type.dart';
-import 'package:nexu/features/finance/domain/utils/money_utils.dart';
-import 'package:nexu/features/finance/presentation/monthly_activity_screen.dart';
-import 'package:nexu/features/finance/presentation/providers/finance_provider.dart';
+import 'package:firmex/core/services/firebase_callable_client.dart';
+import 'package:firmex/core/utils/india_business_time.dart';
+import 'package:firmex/features/finance/data/models/transaction_category.dart';
+import 'package:firmex/features/finance/domain/enums/transaction_type.dart';
+import 'package:firmex/features/finance/domain/utils/money_utils.dart';
+import 'package:firmex/features/finance/presentation/monthly_activity_screen.dart';
+import 'package:firmex/features/finance/presentation/providers/finance_provider.dart';
 
 class _BudgetClient extends FirebaseCallableClient {
   Map<String, Object?>? update;
@@ -93,7 +93,7 @@ void main() {
       expect(download.hitTestable(), findsOneWidget);
       await tester.tap(download);
       await tester.pumpAndSettle();
-      expect(filename, startsWith('NEXU-outstanding-balances-'));
+      expect(filename, startsWith('FIRMEX-outstanding-balances-'));
       expect(downloaded, contains('Customer receivables,INR,12500'));
       expect(downloaded, contains('Supplier payables,INR,50000'));
       expect(downloaded, contains('Supplier refunds due,INR,2000'));
@@ -239,7 +239,7 @@ void main() {
       await tester.ensureVisible(download);
       await tester.tap(download);
       await tester.pumpAndSettle();
-      expect(filename, startsWith('NEXU-monthly-activity-'));
+      expect(filename, startsWith('FIRMEX-monthly-activity-'));
       expect(downloaded, clipboard);
       expect(tester.takeException(), isNull);
     },

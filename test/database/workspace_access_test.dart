@@ -1,17 +1,17 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:nexu/features/workspace/domain/models/business_type.dart';
-import 'package:nexu/features/workspace/domain/models/membership_status.dart';
-import 'package:nexu/features/workspace/domain/models/organization.dart';
-import 'package:nexu/features/workspace/domain/models/organization_member.dart';
-import 'package:nexu/features/workspace/domain/models/organization_role.dart';
-import 'package:nexu/features/workspace/domain/models/workspace_access.dart';
+import 'package:firmex/features/workspace/domain/models/business_type.dart';
+import 'package:firmex/features/workspace/domain/models/membership_status.dart';
+import 'package:firmex/features/workspace/domain/models/organization.dart';
+import 'package:firmex/features/workspace/domain/models/organization_member.dart';
+import 'package:firmex/features/workspace/domain/models/organization_role.dart';
+import 'package:firmex/features/workspace/domain/models/workspace_access.dart';
 
 void main() {
   const organization = Organization(
     id: 'org001',
     ownerId: 'owner001',
-    name: 'NEXU Business',
+    name: 'Firmex Business',
     businessType: BusinessType.retail,
   );
 
@@ -57,7 +57,7 @@ void main() {
       );
 
       expect(workspace.organizationId, 'org001');
-      expect(workspace.name, 'NEXU Business');
+      expect(workspace.name, 'Firmex Business');
       expect(workspace.roleLabel, 'Owner');
     });
 
@@ -136,7 +136,7 @@ void main() {
       const inactiveOrganization = Organization(
         id: 'org001',
         ownerId: 'owner001',
-        name: 'NEXU Business',
+        name: 'Firmex Business',
         businessType: BusinessType.retail,
         status: OrganizationStatus.suspended,
       );
@@ -153,7 +153,7 @@ void main() {
       const archivedOrganization = Organization(
         id: 'org001',
         ownerId: 'owner001',
-        name: 'NEXU Business',
+        name: 'Firmex Business',
         businessType: BusinessType.retail,
         status: OrganizationStatus.archived,
       );

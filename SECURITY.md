@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security reports are welcome for the current public `main` development source. Older snapshots have no separate maintenance commitment. Review [known limitations](docs/KNOWN_ISSUES.md) before evaluating NEXU for hosted or business use.
+Security reports are welcome for the current public `main` development source. Older snapshots have no separate maintenance commitment. Review [known limitations](docs/KNOWN_ISSUES.md) before evaluating Firmex for hosted or business use.
 
 ## Report privately
 

@@ -12,7 +12,7 @@
 
 ## Android signing
 
-Local release checks produce unsigned artifacts. Signing is opt-in through the Gradle project property `nexuReleaseSigning`. In an approved signing environment, set `ORG_GRADLE_PROJECT_nexuReleaseSigning=true` and inject `NEXU_RELEASE_STORE_FILE`, `NEXU_RELEASE_STORE_PASSWORD`, `NEXU_RELEASE_KEY_ALIAS` and `NEXU_RELEASE_KEY_PASSWORD` from the designated secrets store. The build fails if signing is enabled with incomplete configuration. Verify the final application ID against the intended Play listing and Firebase OAuth registrations.
+Local release checks produce unsigned artifacts. Signing is opt-in through the Gradle project property `firmexReleaseSigning`. In an approved signing environment, set `ORG_GRADLE_PROJECT_firmexReleaseSigning=true` and inject `FIRMEX_RELEASE_STORE_FILE`, `FIRMEX_RELEASE_STORE_PASSWORD`, `FIRMEX_RELEASE_KEY_ALIAS` and `FIRMEX_RELEASE_KEY_PASSWORD` from the designated secrets store. The build fails if signing is enabled with incomplete configuration. Verify the final application ID against the intended Play listing and Firebase OAuth registrations.
 
 ## Backup and rollback procedure
 
@@ -24,7 +24,7 @@ When a release fails verification, pause rollout. Use the previous compatible si
 
 **Short description:** Manage business workspaces, account balances and transactions.
 
-**Description draft:** Use NEXU to set up a business workspace, invite your team and manage access by role. Record income, expenses and transfers, review account balances and keep corrections visible through transaction reversals. Pick one of three appearance styles and use your preferred light or dark mode.
+**Description draft:** Use Firmex to set up a business workspace, invite your team and manage access by role. Record income, expenses and transfers, review account balances and keep corrections visible through transaction reversals. Pick one of three appearance styles and use your preferred light or dark mode.
 
 Before submitting, update the description and capture screenshots from the exact approved release. Confirm that button labels, features, data collection and deletion steps shown in the listing match the submitted build. [Play Console app preparation](https://support.google.com/googleplay/android-developer/answer/9859455?hl=en)
 

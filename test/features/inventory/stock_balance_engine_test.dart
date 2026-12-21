@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/features/inventory/domain/models/stock_movement.dart';
-import 'package:nexu/features/inventory/domain/utils/stock_balance_engine.dart';
+import 'package:firmex/features/inventory/domain/models/stock_movement.dart';
+import 'package:firmex/features/inventory/domain/utils/stock_balance_engine.dart';
 
 void main() {
   int calculate(int current, int quantity, StockMovementType type) =>

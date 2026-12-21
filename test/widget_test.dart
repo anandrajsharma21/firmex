@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:nexu/core/constants/app_constants.dart';
-import 'package:nexu/features/splash/presentation/splash_screen.dart';
+import 'package:firmex/core/constants/app_constants.dart';
+import 'package:firmex/features/splash/presentation/splash_screen.dart';
 
 void main() {
   testWidgets('Splash screen navigates successfully', (

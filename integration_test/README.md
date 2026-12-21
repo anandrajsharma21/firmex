@@ -13,9 +13,9 @@ Save these settings in a local, ignored file such as `build/native-test-env.json
 
 ```json
 {
-  "NEXU_FIREBASE_EMULATOR": "true",
-  "NEXU_TEST_EMAIL": "owner@example.test",
-  "NEXU_TEST_PASSWORD": "local-test-password"
+  "FIRMEX_FIREBASE_EMULATOR": "true",
+  "FIRMEX_TEST_EMAIL": "owner@example.test",
+  "FIRMEX_TEST_PASSWORD": "local-test-password"
 }
 ```
 

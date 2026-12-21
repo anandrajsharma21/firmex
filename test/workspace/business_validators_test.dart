@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/features/workspace/domain/models/business_validators.dart';
+import 'package:firmex/features/workspace/domain/models/business_validators.dart';
 
 void main() {
   group('BusinessValidators', () {
     test('Valid business name', () {
-      expect(BusinessValidators.businessName('NEXU Enterprises'), isNull);
+      expect(BusinessValidators.businessName('Firmex Enterprises'), isNull);
     });
 
     test('Empty business name rejected', () {

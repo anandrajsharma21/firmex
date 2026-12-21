@@ -217,7 +217,7 @@ class AccountProfileCard extends ConsumerWidget {
                         }
                         try {
                           await FilePicker.saveFile(
-                            fileName: 'NEXU-personal-profile.json',
+                            fileName: 'FIRMEX-personal-profile.json',
                             mimeType: 'application/json',
                             bytes: exportPersonalProfile(current!, profile!),
                           );

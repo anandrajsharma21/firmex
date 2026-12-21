@@ -2,15 +2,15 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/core/security/app_permission.dart';
-import 'package:nexu/core/theme/app_design_style.dart';
-import 'package:nexu/core/theme/app_theme_engine.dart';
-import 'package:nexu/features/inventory/data/inventory_repository.dart';
-import 'package:nexu/features/inventory/presentation/inventory_action_dialog.dart';
-import 'package:nexu/features/inventory/presentation/inventory_provider.dart';
-import 'package:nexu/features/inventory/presentation/inventory_screen.dart';
-import 'package:nexu/features/inventory/presentation/warehouse_dialog.dart';
-import 'package:nexu/features/workspace/presentation/providers/workspace_provider.dart';
+import 'package:firmex/core/security/app_permission.dart';
+import 'package:firmex/core/theme/app_design_style.dart';
+import 'package:firmex/core/theme/app_theme_engine.dart';
+import 'package:firmex/features/inventory/data/inventory_repository.dart';
+import 'package:firmex/features/inventory/presentation/inventory_action_dialog.dart';
+import 'package:firmex/features/inventory/presentation/inventory_provider.dart';
+import 'package:firmex/features/inventory/presentation/inventory_screen.dart';
+import 'package:firmex/features/inventory/presentation/warehouse_dialog.dart';
+import 'package:firmex/features/workspace/presentation/providers/workspace_provider.dart';
 
 const _scope = (organizationId: 'test-workspace', userId: 'test-user');
 const _name =

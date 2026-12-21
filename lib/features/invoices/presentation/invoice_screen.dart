@@ -333,7 +333,7 @@ class _InvoiceHistoryState extends ConsumerState<_InvoiceHistory> {
       repository.check(widget.scope);
       await FilePicker.saveFile(
         fileName:
-            'NEXU-GSTR-2B-${comparePurchases ? 'review' : 'statement'}-${statement.period}.csv',
+            'FIRMEX-GSTR-2B-${comparePurchases ? 'review' : 'statement'}-${statement.period}.csv',
         mimeType: 'text/csv',
         bytes: utf8.encode(inputCreditReviewCsv(statement, matches)),
       );
@@ -462,7 +462,7 @@ class _InvoiceHistoryState extends ConsumerState<_InvoiceHistory> {
       }
       final (fileName, csv) = switch (section) {
         final Gstr1Section kind => (
-          'NEXU-GSTR1-${kind.name}.csv',
+          'FIRMEX-GSTR1-${kind.name}.csv',
           gstr1OfflineCsv(
             documents,
             gstin: gstin!,
@@ -472,28 +472,28 @@ class _InvoiceHistoryState extends ConsumerState<_InvoiceHistory> {
         ),
         null => switch (report) {
           _GstRegisterReport.hsnB2b => (
-            'NEXU-GSTR1-hsn-b2b.csv',
+            'FIRMEX-GSTR1-hsn-b2b.csv',
             gstHsnOfflineCsv(documents, gstin: gstin!, registered: true),
           ),
           _GstRegisterReport.hsnB2c => (
-            'NEXU-GSTR1-hsn-b2c.csv',
+            'FIRMEX-GSTR1-hsn-b2c.csv',
             gstHsnOfflineCsv(documents, gstin: gstin!, registered: false),
           ),
           _GstRegisterReport.documents => (
-            'NEXU-GSTR1-documents-issued.csv',
+            'FIRMEX-GSTR1-documents-issued.csv',
             gstIssuedDocumentsOfflineCsv(documents, gstin!),
           ),
           _GstRegisterReport.gstr3b => (
-            'NEXU-GSTR3B-outward-${period.start.toIso8601String().substring(0, 10)}'
+            'FIRMEX-GSTR3B-outward-${period.start.toIso8601String().substring(0, 10)}'
                 '-to-${period.end.toIso8601String().substring(0, 10)}.csv',
             gstr3bOutwardCsv(documents, gstin: gstin!),
           ),
           _GstRegisterReport.review => (
-            'NEXU-GST-return-review.csv',
+            'FIRMEX-GST-return-review.csv',
             gstReturnReviewCsv(documents),
           ),
           _GstRegisterReport.outward => (
-            'NEXU-outward-GST-register.csv',
+            'FIRMEX-outward-GST-register.csv',
             gstRegisterCsv(documents),
           ),
         },

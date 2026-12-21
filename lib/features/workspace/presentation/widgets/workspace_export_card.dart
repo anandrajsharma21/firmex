@@ -151,7 +151,7 @@ class _WorkspaceExportDialogState
           });
       final date = exportedAt.split('T').first;
       final path = await FilePicker.saveFile(
-        fileName: 'NEXU-workspace-$_section-$date.json',
+        fileName: 'FIRMEX-workspace-$_section-$date.json',
         mimeType: 'application/json',
         bytes: utf8.encode(json),
       );

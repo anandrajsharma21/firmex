@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/core/database/directory_records.dart';
+import 'package:firmex/core/database/directory_records.dart';
 
 void main() {
   DirectoryRecords<String> decode(

@@ -42,7 +42,7 @@ All seven Sales layout tests passed. The new regression searches by invoice numb
 
 ## GSTR-1 HSN and issued documents
 
-Flutter analysis, all 400 Flutter tests and the separate 12-test invoice screen run passed. The HSN tests verify the B2B and B2C split, the official headers and UQC values, and net amounts after returns. The issued-document tests verify series gaps and duplicate rejection. Table 13 covers records issued in NEXU. Reconcile external documents and cancellations before filing. The vendor Offline Tool executable is unsigned, so import remains unverified. [GST Portal Table 12 and 13 advisory](https://tutorial.gst.gov.in/downloads/news/updated_advisory_hsn_table12_25042025.pdf)
+Flutter analysis, all 400 Flutter tests and the separate 12-test invoice screen run passed. The HSN tests verify the B2B and B2C split, the official headers and UQC values, and net amounts after returns. The issued-document tests verify series gaps and duplicate rejection. Table 13 covers records issued in Firmex. Reconcile external documents and cancellations before filing. The vendor Offline Tool executable is unsigned, so import remains unverified. [GST Portal Table 12 and 13 advisory](https://tutorial.gst.gov.in/downloads/news/updated_advisory_hsn_table12_25042025.pdf)
 
 ## GSTR-2B credit follow-up
 
@@ -116,8 +116,8 @@ The private journal checkpoint `6de29bb` compiled for Android debug, Windows deb
 | Firestore rules | 60 passed with the patched test dependencies on Node 24. |
 | Demo backend | 58 passed on Node 24.24.0. Earlier runs hit Functions discovery and cold-start timeouts. The successful run used serial test files and `FUNCTIONS_DISCOVERY_TIMEOUT=90`. |
 | Android debug build | Built the sanitized APK. ADB installed it and identified the activity and process. Pixel Launcher and then System UI stalled on the virtual device. Signed-in visual verification remains open. |
-| Android unsigned release and App Bundle | Gradle `:app:assembleRelease :app:bundleRelease` passed with `nexuReleaseSigning=false`. `apksigner` and `jarsigner` confirmed both outputs were unsigned. |
-| Windows debug build | Built the sanitized `nexu.exe`. Firebase's prebuilt C++ library emitted linker warnings for missing optional debug symbols. |
+| Android unsigned release and App Bundle | Gradle `:app:assembleRelease :app:bundleRelease` passed with `firmexReleaseSigning=false`. `apksigner` and `jarsigner` confirmed both outputs were unsigned. |
+| Windows debug build | Built the sanitized Windows executable. Firebase's prebuilt C++ library emitted linker warnings for missing optional debug symbols. |
 | Web build | Compiled successfully. Debug mode is required for a runnable emulator-connected app. |
 | Firestore test dependency audit | Zero advisories after updating to Firebase 13.5.0 and gRPC 1.14.7. |
 | Dart package advisory check | OSV returned zero matches for 115 locked hosted packages. |
@@ -136,7 +136,7 @@ Initial audit ran `flutter doctor -v`, `flutter pub get`, `flutter analyze` and 
 - `npm ci` installed under Node 26 while the Functions project targets Node 24. npm reported 32 moderate dependency findings. Match Node 24 and review the dependency report before release.
 - Device, signed Android artifacts, offline tenancy, Windows native warnings, staging, external Google OAuth and production are separate verification items.
 
-Run local Firebase services from the repository root with `firebase emulators:start --project demo-nexu --only auth,firestore,functions` after building Functions. Run the Flutter development app with `--dart-define=NEXU_FIREBASE_EMULATOR=true`. Android Emulator uses `10.0.2.2` by default, and other targets use loopback. Override `NEXU_EMULATOR_HOST` for an approved local test host.
+Run local Firebase services from the repository root with `firebase emulators:start --project demo-nexu --only auth,firestore,functions` after building Functions. Run the Flutter development app with `--dart-define=FIRMEX_FIREBASE_EMULATOR=true`. Android Emulator uses `10.0.2.2` by default, and other targets use loopback. Override `FIRMEX_EMULATOR_HOST` for an approved local test host.
 
 ## Verification commands
 
@@ -162,7 +162,7 @@ The combined Firebase suite passed 51 authorization tests and eight backend test
 | --- | --- | --- |
 | Android APK | Passed, unsigned | `build/app/outputs/flutter-apk/app-release.apk` |
 | Android App Bundle | Passed, unsigned | `build/app/outputs/bundle/release/app-release.aab` |
-| Windows x64 | Passed | `build/windows/x64/runner/Release/nexu.exe` |
+| Windows x64 | Passed | Windows executable |
 
 The Android build reported warnings about Java native access and an SDK XML version during the clean build. An earlier Windows link emitted LNK4078 and the subsequent Windows verification build succeeded. These runs verify build output. Runtime Firebase behavior, OAuth, staging and signed distribution remain open.
 
@@ -173,12 +173,12 @@ The Android build reported warnings about Java native access and an SDK XML vers
 - Updated Firebase Admin to 14.5.1, removed the unused test helper with an incompatible peer constraint, and regenerated the Functions lockfile. A clean install, lint and TypeScript build passed. The production-only npm audit reported zero vulnerabilities. The install still reported five moderate findings in the full dependency tree.
 - `git diff --check` passed. The work is in the existing dirty worktree.
 
-The Android debug build with `--dart-define=NEXU_FIREBASE_EMULATOR=true` passed. The Auth, Firestore and Functions suite was rerun after the Firebase Admin upgrade and passed all 51 rules tests and eight backend tests again.
+The Android debug build with `--dart-define=FIRMEX_FIREBASE_EMULATOR=true` passed. The Auth, Firestore and Functions suite was rerun after the Firebase Admin upgrade and passed all 51 rules tests and eight backend tests again.
 
 ## 9 December 2026 development checkpoint
 
 - Flutter dependency resolution and static analysis passed. The automated suite passed 252 tests, including the 320 px Inventory pagination regression with scaled text.
-- Android and Windows debug builds passed with `--dart-define=NEXU_FIREBASE_EMULATOR=true`. The Android build produced `build/app/outputs/flutter-apk/app-debug.apk`. The Windows build produced `build/windows/x64/runner/Debug/nexu.exe`.
+- Android and Windows debug builds passed with `--dart-define=FIRMEX_FIREBASE_EMULATOR=true`. The Android build produced `build/app/outputs/flutter-apk/app-debug.apk`. The Windows build produced Windows executable.
 - Functions lint and TypeScript compilation passed. The `demo-nexu` emulator run passed 58 Firestore rules tests and 38 backend tests. The purchase integration test exercised duplicate bill rejection, paid returns, refund replay and stock and ledger balances. The migration test exercised preview, apply, repeat runs and conflict detection.
 - After draft editing was added, backend lint, compilation and both targeted emulator suites passed again. The invoice scenario verified edit replay, rejection of stale revisions and rejection of edits after voiding. Flutter analysis, 252 tests and both debug builds also passed on the updated source.
 - The Android startup smoke test passed on an isolated copy of the Pixel 9 Pro AVD. ADB installed the debug APK, reported a successful cold launch of `MainActivity` and confirmed onboarding or sign-in in the UI hierarchy. Signed-in, end-to-end device flows remain pending.
@@ -197,7 +197,7 @@ Purchase orders, warehouse transfers, monthly financial activity and subscriptio
 
 ### Manual journal checkpoint
 
-- Flutter analysis reported zero issues on the Accounting changes. All 255 Flutter tests passed. Android and Windows debug builds succeeded with `NEXU_FIREBASE_EMULATOR=true`.
+- Flutter analysis reported zero issues on the Accounting changes. All 255 Flutter tests passed. Android and Windows debug builds succeeded with `FIRMEX_FIREBASE_EMULATOR=true`.
 - The first backend integration attempt passed all 58 rules tests and the journal handler test. A native Windows memory allocation error interrupted the broader suite. The verification was rerun serially after the Flutter builds.
 - The serial demo-nexu rerun passed all 58 rules tests and 41 backend tests. Functions lint and TypeScript compilation passed. The HTTP integration confirmed journal posting and the trial-balance endpoint without mutating the linked test cash account. Handler tests covered authorization, unbalanced entry rejection, identical and conflicting replays, and preservation of the original entry after reversal.
 
@@ -258,7 +258,7 @@ The public HTTP callable test passed with a verified demo owner and rejected an 
 
 All 298 Flutter tests passed and analysis reported zero issues. The member editor test also passed separately with a long display name, 2.0× text, and all seven widths in dark mode. It checks the protected owner row, the saved suspension and the refreshed roster. Functions lint, TypeScript and all four workspace emulator tests passed. Emulator coverage includes role restrictions, stale changes, audit replay, suspension and restoration, cross-workspace denial, pagination and skipping invalid membership identities.
 
-Android, Windows and web debug builds passed with the workspace member route. The public demo-nexu HTTP callables rejected an unauthenticated roster request and accepted a verified owner's roster, suspension and restoration requests. The APK installed on the Pixel emulator after boot. Pixel Launcher stopped responding, and repeated NEXU launches timed out before the signed-in screens could be verified.
+Android, Windows and web debug builds passed with the workspace member route. The public demo-nexu HTTP callables rejected an unauthenticated roster request and accepted a verified owner's roster, suspension and restoration requests. The APK installed on the Pixel emulator after boot. Pixel Launcher stopped responding, and repeated Firmex launches timed out before the signed-in screens could be verified.
 ### Finance posting and purchase receipt recovery
 
 Flutter analysis reported zero issues and all 300 Flutter tests passed. The new tests cover an interrupted Finance posting after remount and the gate on starting a new receipt while an earlier receipt is unresolved. Sales checkout retains its original local storage keys. Functions lint and TypeScript compilation passed. The 13 finance and team handler tests and the public finance callable test passed against demo-nexu. They cover a previously recorded posting, closing a pending ID, replay, refusal of a late posting and actor isolation.

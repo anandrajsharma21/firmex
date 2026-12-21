@@ -34,7 +34,7 @@ If the CLI times out discovering Functions during startup, set `FUNCTIONS_DISCOV
 Build the debug app with local demo services and a loopback host. Start the Firebase emulators on the development machine and use an emulator account with a workspace and a low-stock product.
 
 ```powershell
-flutter build apk --debug --dart-define=NEXU_FIREBASE_EMULATOR=true --dart-define=NEXU_EMULATOR_HOST=127.0.0.1
+flutter build apk --debug --dart-define=FIRMEX_FIREBASE_EMULATOR=true --dart-define=FIRMEX_EMULATOR_HOST=127.0.0.1
 adb reverse tcp:9099 tcp:9099
 adb reverse tcp:8080 tcp:8080
 adb reverse tcp:5001 tcp:5001

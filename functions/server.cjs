@@ -90,6 +90,6 @@ const port = Number(process.env.PORT || 8080);
 const host = process.env.HOST || "127.0.0.1";
 
 app.listen(port, host, () => {
-  console.log("NEXU Beta API running on " + host + ":" + port);
+  console.log("Firmex Beta API running on " + host + ":" + port);
   console.log("Available functions: " + routes.length);
 });

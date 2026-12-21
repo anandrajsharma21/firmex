@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/features/finance/data/models/financial_transaction.dart';
-import 'package:nexu/features/finance/domain/enums/transaction_status.dart';
-import 'package:nexu/features/finance/domain/enums/transaction_type.dart';
-import 'package:nexu/features/finance/presentation/finance_screen.dart';
-import 'package:nexu/features/finance/presentation/providers/finance_provider.dart';
-import 'package:nexu/features/workspace/presentation/providers/workspace_provider.dart';
+import 'package:firmex/features/finance/data/models/financial_transaction.dart';
+import 'package:firmex/features/finance/domain/enums/transaction_status.dart';
+import 'package:firmex/features/finance/domain/enums/transaction_type.dart';
+import 'package:firmex/features/finance/presentation/finance_screen.dart';
+import 'package:firmex/features/finance/presentation/providers/finance_provider.dart';
+import 'package:firmex/features/workspace/presentation/providers/workspace_provider.dart';
 
 void main() {
   testWidgets(

@@ -29,7 +29,7 @@ class AppSidebar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final destinations = NexuNavigationDestination.destinations;
+    final destinations = FirmexNavigationDestination.destinations;
     final strings = AppStrings.of(context);
     final typography = Theme.of(context).textTheme;
 

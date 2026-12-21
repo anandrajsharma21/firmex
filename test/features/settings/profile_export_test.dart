@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/core/database/models/user_profile.dart';
-import 'package:nexu/features/auth/domain/auth_user.dart';
-import 'package:nexu/features/settings/domain/profile_export.dart';
+import 'package:firmex/core/database/models/user_profile.dart';
+import 'package:firmex/features/auth/domain/auth_user.dart';
+import 'package:firmex/features/settings/domain/profile_export.dart';
 
 void main() {
   const user = AuthUser(

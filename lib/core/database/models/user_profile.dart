@@ -99,7 +99,7 @@ class UserProfile {
     return UserProfile(
       uid: documentId,
 
-      displayName: name == null || name.trim().isEmpty ? 'NEXU User' : name,
+      displayName: name == null || name.trim().isEmpty ? 'Firmex User' : name,
 
       email: data[FirestoreFields.email] as String?,
 

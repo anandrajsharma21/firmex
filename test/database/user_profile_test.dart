@@ -1,8 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:nexu/core/database/models/user_profile.dart';
-import 'package:nexu/features/auth/domain/auth_user.dart';
+import 'package:firmex/core/database/models/user_profile.dart';
+import 'package:firmex/features/auth/domain/auth_user.dart';
 
 void main() {
   const profile = UserProfile(

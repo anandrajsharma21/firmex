@@ -1,4 +1,4 @@
-/// Calendar dates for the default NEXU business timezone, Asia/Kolkata.
+/// Calendar dates for the default Firmex business timezone, Asia/Kolkata.
 abstract final class IndiaBusinessTime {
   static const _offset = Duration(hours: 5, minutes: 30);
 

@@ -25,7 +25,7 @@ class PremiumBottomNavigation extends ConsumerWidget {
 
     final style = appearance.designStyle;
 
-    final destinations = NexuNavigationDestination.destinations;
+    final destinations = FirmexNavigationDestination.destinations;
 
     final radius = switch (style) {
       AppDesignStyle.luxury => 28.0,

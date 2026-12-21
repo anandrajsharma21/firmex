@@ -26,7 +26,7 @@ class AuthUser {
       return value;
     }
 
-    return 'NEXU User';
+    return 'Firmex User';
   }
 
   String get initials {

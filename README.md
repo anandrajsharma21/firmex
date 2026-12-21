@@ -99,17 +99,17 @@ firebase emulators:start --project demo-nexu --only auth,firestore,functions
 In another terminal:
 
 ```bash
-flutter run --dart-define=NEXU_FIREBASE_EMULATOR=true
+flutter run --dart-define=FIRMEX_FIREBASE_EMULATOR=true
 ```
 
 ### Build Beta Packages
 
 ```bash
-flutter build apk --release --flavor beta --dart-define=NEXU_BETA=true
+flutter build apk --release --flavor beta --dart-define=FIRMEX_BETA=true
 
-flutter build windows --release --dart-define=NEXU_BETA=true
+flutter build windows --release --dart-define=FIRMEX_BETA=true
 
-flutter build web --release --dart-define=NEXU_BETA=true
+flutter build web --release --dart-define=FIRMEX_BETA=true
 ```
 
 Android distribution requires appropriate release signing.

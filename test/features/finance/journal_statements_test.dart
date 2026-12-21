@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/features/finance/domain/utils/journal_statements.dart';
+import 'package:firmex/features/finance/domain/utils/journal_statements.dart';
 
 void main() {
   test('profit and equity reconcile after operating losses and reversals', () {

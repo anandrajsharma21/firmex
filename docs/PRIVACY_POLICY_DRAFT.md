@@ -1,10 +1,10 @@
-# NEXU privacy notice draft
+# Firmex privacy notice draft
 
-Publication requires the approved operator identity, contact details, data retention schedule, hosting and processor details, and a working account rights workflow. Update this draft to reflect the release configuration and obtain legal review for the markets where NEXU will be offered.
+Publication requires the approved operator identity, contact details, data retention schedule, hosting and processor details, and a working account rights workflow. Update this draft to reflect the release configuration and obtain legal review for the markets where Firmex will be offered.
 
 ## Operator and contact
 
-NEXU is operated by [legal entity and address]. Contact [privacy email] or submit a privacy request at [URL]. This notice applies from [effective date].
+Firmex is operated by [legal entity and address]. Contact [privacy email] or submit a privacy request at [URL]. This notice applies from [effective date].
 
 ## Information used by the app
 
@@ -13,11 +13,11 @@ NEXU is operated by [legal entity and address]. Contact [privacy email] or submi
 - Finance information includes account names and balances, optional institution details and last four digits, transactions, descriptions, references and related audit records.
 - Invitations use the recipient's email and workspace role. Appearance preferences are stored on the device.
 
-NEXU uses this information to sign users in, manage workspace access, store business records, support authorized collaboration and record financial changes. Workspace details are visible according to membership and role. Authorized administrators and owners can access financial records in their own workspace.
+Firmex uses this information to sign users in, manage workspace access, store business records, support authorized collaboration and record financial changes. Workspace details are visible according to membership and role. Authorized administrators and owners can access financial records in their own workspace.
 
 ## Service providers and data location
 
-NEXU uses Firebase Authentication, Cloud Firestore and Cloud Functions. Confirm the production project region, provider roles, subprocessors and any transfers before publishing. Explain any analytics, crash reporting, messaging or AI processor that is actually enabled for release.
+Firmex uses Firebase Authentication, Cloud Firestore and Cloud Functions. Confirm the production project region, provider roles, subprocessors and any transfers before publishing. Explain any analytics, crash reporting, messaging or AI processor that is actually enabled for release.
 
 ## Retention and requests
 

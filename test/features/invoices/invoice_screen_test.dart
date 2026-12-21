@@ -5,11 +5,11 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/core/security/app_permission.dart';
-import 'package:nexu/features/inventory/data/inventory_repository.dart';
-import 'package:nexu/features/inventory/presentation/inventory_provider.dart';
-import 'package:nexu/features/invoices/presentation/invoice_screen.dart';
-import 'package:nexu/features/workspace/presentation/providers/workspace_provider.dart';
+import 'package:firmex/core/security/app_permission.dart';
+import 'package:firmex/features/inventory/data/inventory_repository.dart';
+import 'package:firmex/features/inventory/presentation/inventory_provider.dart';
+import 'package:firmex/features/invoices/presentation/invoice_screen.dart';
+import 'package:firmex/features/workspace/presentation/providers/workspace_provider.dart';
 
 void main() {
   const scope = (organizationId: 'demo', userId: 'owner');
@@ -48,7 +48,7 @@ void main() {
     expect(find.text('SGST/UTGST · ₹9.00'), findsOneWidget);
     await tester.tap(find.text('Save review CSV'));
     await tester.pumpAndSettle();
-    expect(picker.savedName, 'NEXU-GSTR-2B-statement-122026.csv');
+    expect(picker.savedName, 'FIRMEX-GSTR-2B-statement-122026.csv');
     expect(picker.csv, contains('"Purchase comparison pending"'));
     expect(picker.csv, contains('"0.00","9.00","9.00","0.00"'));
   });

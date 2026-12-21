@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/core/security/app_permission.dart';
-import 'package:nexu/core/services/firebase_callable_client.dart';
-import 'package:nexu/core/utils/india_business_time.dart';
-import 'package:nexu/features/employees/presentation/employees_screen.dart';
-import 'package:nexu/features/finance/presentation/journal_screen.dart';
-import 'package:nexu/features/finance/presentation/monthly_activity_screen.dart';
-import 'package:nexu/features/finance/presentation/providers/finance_provider.dart';
-import 'package:nexu/features/settings/presentation/appearance_screen.dart';
-import 'package:nexu/features/workspace/domain/models/business_type.dart';
-import 'package:nexu/features/workspace/domain/models/organization.dart';
-import 'package:nexu/features/workspace/domain/models/organization_member.dart';
-import 'package:nexu/features/workspace/domain/models/workspace_access.dart';
-import 'package:nexu/features/workspace/presentation/providers/workspace_provider.dart';
+import 'package:firmex/core/security/app_permission.dart';
+import 'package:firmex/core/services/firebase_callable_client.dart';
+import 'package:firmex/core/utils/india_business_time.dart';
+import 'package:firmex/features/employees/presentation/employees_screen.dart';
+import 'package:firmex/features/finance/presentation/journal_screen.dart';
+import 'package:firmex/features/finance/presentation/monthly_activity_screen.dart';
+import 'package:firmex/features/finance/presentation/providers/finance_provider.dart';
+import 'package:firmex/features/settings/presentation/appearance_screen.dart';
+import 'package:firmex/features/workspace/domain/models/business_type.dart';
+import 'package:firmex/features/workspace/domain/models/organization.dart';
+import 'package:firmex/features/workspace/domain/models/organization_member.dart';
+import 'package:firmex/features/workspace/domain/models/workspace_access.dart';
+import 'package:firmex/features/workspace/presentation/providers/workspace_provider.dart';
 
 class _RosterClient extends FirebaseCallableClient {
   @override

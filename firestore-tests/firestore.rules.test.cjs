@@ -124,7 +124,7 @@ function profileData(uid, overrides = {}) {
 function organizationData(ownerId, overrides = {}) {
   return {
     ownerId: ownerId,
-    name: 'NEXU Test Business',
+    name: 'Firmex Test Business',
     legalName: null,
     businessType: 'retail',
     email: null,

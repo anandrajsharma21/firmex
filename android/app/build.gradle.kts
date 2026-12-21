@@ -7,7 +7,8 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-val nexuReleaseSigning = providers.gradleProperty("nexuReleaseSigning")
+val firmexReleaseSigning = providers.gradleProperty("firmexReleaseSigning")
+    .orElse(providers.gradleProperty("nexuReleaseSigning"))
     .map(String::toBoolean)
     .orElse(false)
 
@@ -36,16 +37,18 @@ android {
         versionName = flutter.versionName
     }
 
-    if (nexuReleaseSigning.get()) {
-        signingConfigs.create("nexuRelease") {
+    if (firmexReleaseSigning.get()) {
+        signingConfigs.create("firmexRelease") {
             fun signingValue(name: String): String =
-                providers.environmentVariable(name).orNull
+                providers.environmentVariable(name)
+                    .orElse(providers.environmentVariable(name.replaceFirst("FIRMEX_", "NEXU_")))
+                    .orNull
                     ?.takeIf(String::isNotBlank)
-                    ?: error("Set $name before enabling NEXU release signing.")
-            storeFile = file(signingValue("NEXU_RELEASE_STORE_FILE"))
-            storePassword = signingValue("NEXU_RELEASE_STORE_PASSWORD")
-            keyAlias = signingValue("NEXU_RELEASE_KEY_ALIAS")
-            keyPassword = signingValue("NEXU_RELEASE_KEY_PASSWORD")
+                    ?: error("Set $name before enabling Firmex release signing.")
+            storeFile = file(signingValue("FIRMEX_RELEASE_STORE_FILE"))
+            storePassword = signingValue("FIRMEX_RELEASE_STORE_PASSWORD")
+            keyAlias = signingValue("FIRMEX_RELEASE_KEY_ALIAS")
+            keyPassword = signingValue("FIRMEX_RELEASE_KEY_PASSWORD")
         }
     }
 
@@ -55,19 +58,19 @@ android {
         create("production") {
             dimension = "environment"
             applicationId = "com.example.nexu"
-            manifestPlaceholders["nexuAppName"] = "Firmex"
+            manifestPlaceholders["firmexAppName"] = "Firmex"
         }
 
         create("beta") {
             dimension = "environment"
             applicationId = "com.example.nexu.beta"
-            manifestPlaceholders["nexuAppName"] = "Firmex Beta"
+            manifestPlaceholders["firmexAppName"] = "Firmex Beta"
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.findByName("nexuRelease")
+            signingConfig = signingConfigs.findByName("firmexRelease")
         }
     }
 }

@@ -1,14 +1,14 @@
-# NEXU terms of service draft
+# Firmex terms of service draft
 
 For review by the product owner and legal reviewer. Insert the approved provider identity, effective date, applicable law, contact information and terms for supported services before publication.
 
 ## Service and account
 
-These terms apply to use of NEXU, offered by [legal entity]. NEXU provides software for organizing business workspaces and recording activity. Use an accurate email address. Keep your sign-in credentials secure and contact [support email] if you suspect unauthorized use.
+These terms apply to use of Firmex, offered by [legal entity]. Firmex provides software for organizing business workspaces and recording activity. Use an accurate email address. Keep your sign-in credentials secure and contact [support email] if you suspect unauthorized use.
 
 ## Business workspaces
 
-Use NEXU for workspaces you are authorized to manage. A workspace owner assigns access to teammates and can review the permissions available to each role. Invite only people who are authorized to receive workspace access.
+Use Firmex for workspaces you are authorized to manage. A workspace owner assigns access to teammates and can review the permissions available to each role. Invite only people who are authorized to receive workspace access.
 
 ## Business records
 

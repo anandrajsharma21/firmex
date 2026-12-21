@@ -92,9 +92,9 @@ BEGIN
             VALUE "CompanyName", "com.example" "\0"
             VALUE "FileDescription", "Firmex ERP" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "nexu" "\0"
+            VALUE "InternalName", "firmex" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "nexu.exe" "\0"
+            VALUE "OriginalFilename", "firmex.exe" "\0"
             VALUE "ProductName", "Firmex ERP" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END

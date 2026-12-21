@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/core/database/constants/firestore_fields.dart';
-import 'package:nexu/core/database/models/database_failure.dart';
-import 'package:nexu/features/workspace/domain/models/business_type.dart';
-import 'package:nexu/features/workspace/domain/models/organization.dart';
+import 'package:firmex/core/database/constants/firestore_fields.dart';
+import 'package:firmex/core/database/models/database_failure.dart';
+import 'package:firmex/features/workspace/domain/models/business_type.dart';
+import 'package:firmex/features/workspace/domain/models/organization.dart';
 
 void main() {
   final original = Organization(

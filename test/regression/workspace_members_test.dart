@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/core/security/app_permission.dart';
-import 'package:nexu/core/services/firebase_callable_client.dart';
-import 'package:nexu/features/auth/presentation/providers/auth_session_provider.dart';
-import 'package:nexu/features/workspace/domain/models/business_type.dart';
-import 'package:nexu/features/workspace/domain/models/membership_status.dart';
-import 'package:nexu/features/workspace/domain/models/organization.dart';
-import 'package:nexu/features/workspace/domain/models/organization_member.dart';
-import 'package:nexu/features/workspace/domain/models/organization_role.dart';
-import 'package:nexu/features/workspace/domain/models/workspace_access.dart';
-import 'package:nexu/features/workspace/presentation/providers/workspace_provider.dart';
-import 'package:nexu/features/workspace/presentation/screens/workspace_members_screen.dart';
+import 'package:firmex/core/security/app_permission.dart';
+import 'package:firmex/core/services/firebase_callable_client.dart';
+import 'package:firmex/features/auth/presentation/providers/auth_session_provider.dart';
+import 'package:firmex/features/workspace/domain/models/business_type.dart';
+import 'package:firmex/features/workspace/domain/models/membership_status.dart';
+import 'package:firmex/features/workspace/domain/models/organization.dart';
+import 'package:firmex/features/workspace/domain/models/organization_member.dart';
+import 'package:firmex/features/workspace/domain/models/organization_role.dart';
+import 'package:firmex/features/workspace/domain/models/workspace_access.dart';
+import 'package:firmex/features/workspace/presentation/providers/workspace_provider.dart';
+import 'package:firmex/features/workspace/presentation/screens/workspace_members_screen.dart';
 
 class _Client extends FirebaseCallableClient {
   _Client({this.admin = false, this.received = false});

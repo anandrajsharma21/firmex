@@ -11,8 +11,8 @@ import '../core/theme/app_theme_engine.dart';
 
 import 'router/app_router.dart';
 
-class NexuApp extends ConsumerWidget {
-  const NexuApp({super.key});
+class FirmexApp extends ConsumerWidget {
+  const FirmexApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

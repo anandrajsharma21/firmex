@@ -91,7 +91,7 @@ class _AppDirection extends DefaultWidgetsLocalizations {
   final TextDirection textDirection;
 }
 
-// Some NEXU languages do not have Flutter framework translations yet.
+// Some Firmex languages do not have Flutter framework translations yet.
 class _EnglishFallback<T> extends LocalizationsDelegate<T> {
   const _EnglishFallback(this.value);
 

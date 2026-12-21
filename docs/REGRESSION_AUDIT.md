@@ -1,4 +1,4 @@
-# NEXU regression audit
+# Firmex regression audit
 
 ## Baseline and evidence
 
@@ -30,7 +30,7 @@ Android Studio reported no running devices when asked for a before screenshot. N
 
 ## Restoration
 
-- `lib/app/navigation/navigation_destination.dart` and `lib/app/router/app_router.dart` restore the Home, Finance, Sales, Stock and More branch order. The original bottom navigation and desktop sidebar consume the same destination list. `lib/core/constants/feature_availability.dart` defines `NEXU_SHOW_DEVELOPMENT_MODULES`. Debug and profile builds default to showing unfinished tools. Release builds default to hiding them and redirecting direct Sales and Stock links to Home. The flag is configurable at build time.
+- `lib/app/navigation/navigation_destination.dart` and `lib/app/router/app_router.dart` restore the Home, Finance, Sales, Stock and More branch order. The original bottom navigation and desktop sidebar consume the same destination list. `lib/core/constants/feature_availability.dart` defines `FIRMEX_SHOW_DEVELOPMENT_MODULES`. Debug and profile builds default to showing unfinished tools. Release builds default to hiding them and redirecting direct Sales and Stock links to Home. The flag is configurable at build time.
 - `lib/features/settings/presentation/more_screen.dart` restores the original responsive grid and its twelve coming-soon cards. Account settings, the business profile, invitations, appearance, licenses and logout remain accessible.
 - `lib/features/dashboard/presentation/dashboard_screen.dart` restores the themed wordmark, welcome section, and original card grid. Finance still reads live balances. The original fixed empty callout is unnecessary for a connected workspace. Workspace selection stays available from the dashboard.
 - `lib/features/sales/presentation/sales_screen.dart` and `lib/features/inventory/presentation/inventory_screen.dart` keep the existing destinations and identify their unfinished state.
@@ -55,7 +55,7 @@ The restoration touches the navigation, UI, platform eligibility and regression 
 | --- | --- |
 | Flutter static analysis | Passed with zero issues |
 | Full Flutter suite | 227 passed |
-| Regression suite with `NEXU_SHOW_DEVELOPMENT_MODULES=false` | 16 passed |
+| Regression suite with `FIRMEX_SHOW_DEVELOPMENT_MODULES=false` | 16 passed |
 | Appearance persistence | All three preset names and all three theme modes restored from the preference interface in a new provider container. System mode followed a simulated OS brightness change. Palette, Manrope family and card radius were asserted |
 | Auth UI and routing | Android login and registration displayed the Google action. Windows displayed the platform explanation and email/password form. A simulated verified Google session showed loading, redirected to workspace onboarding and returned to Login when the session ended |
 | Workspace switching | The existing sheet submitted the chosen organization ID and delivered its selection callback |
@@ -91,11 +91,11 @@ The Lucide package migration and parts of workspace onboarding were already pres
 
 The first Windows launch produced a responsive window, but an actual capture showed the startup error screen. The debug trace reported `[core/no-app] No Firebase App '[DEFAULT]' has been created`. Its stack went through `FirebaseFirestorePlatform.instance` while constructing an explicitly named Firestore delegate in `lib/core/services/firebase_environment.dart`. The development bootstrap had initialized only a named Firebase app. The plugin resolves a default app internally before using the named delegate.
 
-The bootstrap now discovers any default app supplied by the native runner. If none exists, it initializes and uses a default app with the isolated `demo-nexu` options. Where the native runner already supplies a default app, NEXU continues to route emulator operations to the named demo app. `lib/main.dart` logs detailed initialization failures only in debug mode.
+The bootstrap now discovers any default app supplied by the native runner. If none exists, it initializes and uses a default app with the isolated `demo-nexu` options. Where the native runner already supplies a default app, Firmex continues to route emulator operations to the named demo app. `lib/main.dart` logs detailed initialization failures only in debug mode.
 
-![Windows app before the Firebase startup fix. The themed retry panel made the failure visible.](NEXU_WINDOWS_AFTER.png)
+![Windows app before the Firebase startup fix. The themed retry panel made the failure visible.](FIRMEX_WINDOWS_AFTER.png)
 
-![Windows app reaches the original NEXU splash on a fresh debug launch after the Firebase startup fix.](NEXU_WINDOWS_STARTUP_FIXED.png)
+![Windows app reaches the original Firmex splash on a fresh debug launch after the Firebase startup fix.](FIRMEX_WINDOWS_STARTUP_FIXED.png)
 
 Android runtime verification remains open. The original emulator was offline, reconnect did not recover it, and a cold boot of Pixel 9 Pro exited with code 1. The Android build and signing report are verified separately. There is no Android screenshot or live Google credential result for this run.
 

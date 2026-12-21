@@ -1,4 +1,4 @@
-name: Verify NEXU
+name: Verify Firmex
 
 on:
   push:

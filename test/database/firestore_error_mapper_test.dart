@@ -1,8 +1,8 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:nexu/core/database/models/database_failure.dart';
-import 'package:nexu/core/database/services/firestore_error_mapper.dart';
+import 'package:firmex/core/database/models/database_failure.dart';
+import 'package:firmex/core/database/services/firestore_error_mapper.dart';
 
 void main() {
   DatabaseFailure mapError(String code) {

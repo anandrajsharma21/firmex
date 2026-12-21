@@ -1,6 +1,6 @@
 # Public source release checkpoint
 
-Updated 14 December 2026. The private development checkout is `D:\NEXU`, and the private GitHub branch is `NEXU1/feature/customers-step-12`. The public `NEXU` repository is separate. The candidate in `D:\NEXU-Public` was exported from private commit `6de29bbadf0460585beb6b5a4b3a2990e874b037` and updated against private development commit `166b7256f4fd79882f90d320cca3549d43b3070d`. It was published as [public development release `7e477db`](https://github.com/anandrajsharma21/firmex/commit/7e477db1900643503a2598846e6ab0718e8897a2).
+Updated 14 December 2026. The public Firmex candidate was exported from private commit `6de29bbadf0460585beb6b5a4b3a2990e874b037` and updated against private development commit `166b7256f4fd79882f90d320cca3549d43b3070d`. It was published as [public development release `7e477db`](https://github.com/anandrajsharma21/firmex/commit/7e477db1900643503a2598846e6ab0718e8897a2).
 
 | Gate | Status | Evidence or remaining work |
 | --- | --- | --- |

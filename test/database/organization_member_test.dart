@@ -1,9 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:nexu/features/workspace/domain/models/membership_status.dart';
-import 'package:nexu/features/workspace/domain/models/organization_member.dart';
-import 'package:nexu/features/workspace/domain/models/organization_role.dart';
+import 'package:firmex/features/workspace/domain/models/membership_status.dart';
+import 'package:firmex/features/workspace/domain/models/organization_member.dart';
+import 'package:firmex/features/workspace/domain/models/organization_role.dart';
 
 void main() {
   group('OrganizationMember', () {

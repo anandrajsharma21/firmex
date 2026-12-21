@@ -4,20 +4,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:nexu/app/app.dart';
-import 'package:nexu/app/navigation/navigation_destination.dart';
-import 'package:nexu/app/navigation/premium_bottom_navigation.dart';
-import 'package:nexu/app/router/app_router.dart';
-import 'package:nexu/app/router/app_routes.dart';
-import 'package:nexu/core/constants/feature_availability.dart';
-import 'package:nexu/core/providers/appearance_provider.dart';
-import 'package:nexu/core/theme/app_design_style.dart';
-import 'package:nexu/core/theme/app_palette.dart';
-import 'package:nexu/features/auth/presentation/login_screen.dart';
-import 'package:nexu/features/auth/presentation/forgot_password_screen.dart';
-import 'package:nexu/features/auth/presentation/register_screen.dart';
-import 'package:nexu/features/auth/presentation/providers/auth_session_provider.dart';
-import 'package:nexu/features/settings/presentation/more_screen.dart';
+import 'package:firmex/app/app.dart';
+import 'package:firmex/app/navigation/navigation_destination.dart';
+import 'package:firmex/app/navigation/premium_bottom_navigation.dart';
+import 'package:firmex/app/router/app_router.dart';
+import 'package:firmex/app/router/app_routes.dart';
+import 'package:firmex/core/constants/feature_availability.dart';
+import 'package:firmex/core/providers/appearance_provider.dart';
+import 'package:firmex/core/theme/app_design_style.dart';
+import 'package:firmex/core/theme/app_palette.dart';
+import 'package:firmex/features/auth/presentation/login_screen.dart';
+import 'package:firmex/features/auth/presentation/forgot_password_screen.dart';
+import 'package:firmex/features/auth/presentation/register_screen.dart';
+import 'package:firmex/features/auth/presentation/providers/auth_session_provider.dart';
+import 'package:firmex/features/settings/presentation/more_screen.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
@@ -124,7 +124,7 @@ void main() {
           home: Scaffold(
             body: const MoreScreen(),
             bottomNavigationBar: PremiumBottomNavigation(
-              selectedIndex: NexuNavigationDestination.destinations.length - 1,
+              selectedIndex: FirmexNavigationDestination.destinations.length - 1,
               onDestinationSelected: (_) {},
             ),
           ),
@@ -134,7 +134,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final visible = FeatureAvailability.showDevelopmentModules;
-    expect(NexuNavigationDestination.destinations.map((entry) => entry.route), [
+    expect(FirmexNavigationDestination.destinations.map((entry) => entry.route), [
       AppRoutes.home,
       AppRoutes.finance,
       if (visible) ...[AppRoutes.sales, AppRoutes.stock],
@@ -191,7 +191,7 @@ void main() {
           await tester.pumpWidget(
             UncontrolledProviderScope(
               container: restored,
-              child: const NexuApp(),
+              child: const FirmexApp(),
             ),
           );
           await tester.pumpAndSettle();

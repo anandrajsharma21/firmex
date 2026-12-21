@@ -1,14 +1,14 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:nexu/features/workspace/domain/models/business_type.dart';
-import 'package:nexu/features/workspace/domain/models/organization.dart';
+import 'package:firmex/features/workspace/domain/models/business_type.dart';
+import 'package:firmex/features/workspace/domain/models/organization.dart';
 
 void main() {
   const organization = Organization(
     id: 'org001',
     ownerId: 'user001',
-    name: 'NEXU Retail',
+    name: 'Firmex Retail',
     businessType: BusinessType.retail,
   );
 
@@ -26,13 +26,13 @@ void main() {
     });
 
     test('generates business initials', () {
-      expect(organization.initials, 'NR');
+      expect(organization.initials, 'FR');
     });
 
     test('handles single word business name', () {
-      final updated = organization.copyWith(name: 'NEXU');
+      final updated = organization.copyWith(name: 'Firmex');
 
-      expect(updated.initials, 'N');
+      expect(updated.initials, 'F');
     });
 
     test('detects missing GSTIN', () {
@@ -53,7 +53,7 @@ void main() {
       expect(updated.id, organization.id);
       expect(updated.ownerId, organization.ownerId);
       expect(updated.name, 'Updated Business');
-      expect(organization.name, 'NEXU Retail');
+      expect(organization.name, 'Firmex Retail');
     });
 
     test('serializes business type', () {

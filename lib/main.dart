@@ -35,7 +35,7 @@ class _StartupState extends ConsumerState<_Startup> {
       await FirebaseEnvironment.initialize();
     } catch (error, stackTrace) {
       if (kDebugMode) {
-        debugPrint('NEXU Firebase initialization failed: $error');
+        debugPrint('Firmex Firebase initialization failed: $error');
         debugPrintStack(stackTrace: stackTrace);
       }
       rethrow;
@@ -55,7 +55,7 @@ class _StartupState extends ConsumerState<_Startup> {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done &&
             !snapshot.hasError) {
-          return const NexuApp();
+          return const FirmexApp();
         }
 
         final failed = snapshot.connectionState == ConnectionState.done;
@@ -66,7 +66,7 @@ class _StartupState extends ConsumerState<_Startup> {
           theme: AppThemeEngine.light(appearance.designStyle),
           darkTheme: AppThemeEngine.dark(appearance.designStyle),
           themeMode: appearance.themeMode,
-          // Leave the incoming route for NexuApp to handle after startup.
+          // Leave the incoming route for FirmexApp to handle after startup.
           builder: (context, child) => Scaffold(
             body: SafeArea(
               child: Center(

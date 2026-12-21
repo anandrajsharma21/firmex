@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/core/database/directory_records.dart';
-import 'package:nexu/core/security/app_permission.dart';
-import 'package:nexu/features/customers/presentation/customers_screen.dart';
-import 'package:nexu/features/customers/presentation/providers/customer_provider.dart';
-import 'package:nexu/features/suppliers/presentation/providers/supplier_provider.dart';
-import 'package:nexu/features/suppliers/presentation/suppliers_screen.dart';
-import 'package:nexu/features/workspace/presentation/providers/workspace_provider.dart';
+import 'package:firmex/core/database/directory_records.dart';
+import 'package:firmex/core/security/app_permission.dart';
+import 'package:firmex/features/customers/presentation/customers_screen.dart';
+import 'package:firmex/features/customers/presentation/providers/customer_provider.dart';
+import 'package:firmex/features/suppliers/presentation/providers/supplier_provider.dart';
+import 'package:firmex/features/suppliers/presentation/suppliers_screen.dart';
+import 'package:firmex/features/workspace/presentation/providers/workspace_provider.dart';
 
 void main() {
   for (final (screen, add) in [

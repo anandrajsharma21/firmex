@@ -356,7 +356,7 @@ class _MonthlyActivityState extends ConsumerState<MonthlyActivityScreen> {
                           ? null
                           : () => downloadReport(
                               scope,
-                              'NEXU-monthly-activity-$reportPeriod.csv',
+                              'FIRMEX-monthly-activity-$reportPeriod.csv',
                               monthlyCsv(reportRows(values)),
                             ),
                       icon: const Icon(Icons.download_outlined),
@@ -439,7 +439,7 @@ class _OutstandingBalances extends ConsumerWidget {
                             .toUtc()
                             .toIso8601String();
                         onDownload!(
-                          'NEXU-outstanding-balances-${exportedAt.split('T').first}.csv',
+                          'FIRMEX-outstanding-balances-${exportedAt.split('T').first}.csv',
                           [
                             'Exported at (UTC),Metric,Currency,Amount (paise)',
                             for (final (label, key) in [...rows, ...ledgerRows])

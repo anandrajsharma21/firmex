@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/features/invoices/domain/gstr1_offline_csv.dart';
+import 'package:firmex/features/invoices/domain/gstr1_offline_csv.dart';
 
 void main() {
   const seller = '27AAPFU0939F1ZV';

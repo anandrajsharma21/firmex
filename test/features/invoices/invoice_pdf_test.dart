@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/features/invoices/domain/invoice_pdf.dart';
+import 'package:firmex/features/invoices/domain/invoice_pdf.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -54,7 +54,9 @@ void main() {
       RegExp(r'/Type\s*/Page\b').allMatches(structure).length,
       greaterThan(1),
     );
-    if (Platform.environment['NEXU_RENDER_INVOICE_SAMPLE'] == '1') {
+    if ((Platform.environment['FIRMEX_RENDER_INVOICE_SAMPLE'] ??
+            Platform.environment['NEXU_RENDER_INVOICE_SAMPLE']) ==
+        '1') {
       await File('build/invoice-layout-sample.pdf').writeAsBytes(bytes);
     }
     await expectLater(

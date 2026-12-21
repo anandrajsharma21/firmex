@@ -1,4 +1,4 @@
-title = "NEXU Secret Scanning Configuration"
+title = "Firmex Secret Scanning Configuration"
 
 [extend]
 useDefault = true

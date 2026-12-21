@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/features/auth/domain/auth_user.dart';
-import 'package:nexu/features/auth/presentation/providers/auth_session_provider.dart';
-import 'package:nexu/features/auth/presentation/verify_email_screen.dart';
-import 'package:nexu/features/workspace/domain/models/business_type.dart';
-import 'package:nexu/features/workspace/domain/models/organization.dart';
-import 'package:nexu/features/workspace/domain/models/organization_member.dart';
-import 'package:nexu/features/workspace/domain/models/workspace_access.dart';
-import 'package:nexu/features/workspace/presentation/providers/workspace_provider.dart';
-import 'package:nexu/features/workspace/presentation/screens/business_profile_screen.dart';
-import 'package:nexu/features/workspace/presentation/screens/create_workspace_screen.dart';
-import 'package:nexu/features/workspace/presentation/screens/workspace_selection_screen.dart';
-import 'package:nexu/features/workspace/presentation/screens/workspace_welcome_screen.dart';
+import 'package:firmex/features/auth/domain/auth_user.dart';
+import 'package:firmex/features/auth/presentation/providers/auth_session_provider.dart';
+import 'package:firmex/features/auth/presentation/verify_email_screen.dart';
+import 'package:firmex/features/workspace/domain/models/business_type.dart';
+import 'package:firmex/features/workspace/domain/models/organization.dart';
+import 'package:firmex/features/workspace/domain/models/organization_member.dart';
+import 'package:firmex/features/workspace/domain/models/workspace_access.dart';
+import 'package:firmex/features/workspace/presentation/providers/workspace_provider.dart';
+import 'package:firmex/features/workspace/presentation/screens/business_profile_screen.dart';
+import 'package:firmex/features/workspace/presentation/screens/create_workspace_screen.dart';
+import 'package:firmex/features/workspace/presentation/screens/workspace_selection_screen.dart';
+import 'package:firmex/features/workspace/presentation/screens/workspace_welcome_screen.dart';
 
 void main() {
   const user = AuthUser(

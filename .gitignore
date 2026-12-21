@@ -61,7 +61,7 @@ ui-debug.log
 /.firebase/
 
 
-# NEXU security and local development
+# Firmex security and local development
 .env
 .env.*
 !.env.example
@@ -88,6 +88,8 @@ ui-debug.log
 **/*.sqlite
 **/*.sqlite3
 **/*.dump
+/FIRMEX_DEBUG.txt
+/FIRMEX_ROUTING.txt
 /NEXU_DEBUG.txt
 /NEXU_ROUTING.txt
 

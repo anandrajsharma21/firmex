@@ -1,22 +1,22 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:nexu/core/security/app_permission.dart';
-import 'package:nexu/core/security/permission_service.dart';
-import 'package:nexu/core/security/role_permissions.dart';
+import 'package:firmex/core/security/app_permission.dart';
+import 'package:firmex/core/security/permission_service.dart';
+import 'package:firmex/core/security/role_permissions.dart';
 
-import 'package:nexu/features/auth/domain/auth_user.dart';
+import 'package:firmex/features/auth/domain/auth_user.dart';
 
-import 'package:nexu/features/workspace/domain/models/business_type.dart';
-import 'package:nexu/features/workspace/domain/models/membership_status.dart';
-import 'package:nexu/features/workspace/domain/models/organization.dart';
-import 'package:nexu/features/workspace/domain/models/organization_member.dart';
-import 'package:nexu/features/workspace/domain/models/organization_role.dart';
+import 'package:firmex/features/workspace/domain/models/business_type.dart';
+import 'package:firmex/features/workspace/domain/models/membership_status.dart';
+import 'package:firmex/features/workspace/domain/models/organization.dart';
+import 'package:firmex/features/workspace/domain/models/organization_member.dart';
+import 'package:firmex/features/workspace/domain/models/organization_role.dart';
 
 void main() {
   const organization = Organization(
     id: 'org001',
     ownerId: 'owner001',
-    name: 'NEXU Business',
+    name: 'Firmex Business',
     businessType: BusinessType.retail,
   );
 

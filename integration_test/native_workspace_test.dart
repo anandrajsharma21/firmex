@@ -7,16 +7,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:nexu/app/app.dart';
-import 'package:nexu/app/router/app_router.dart';
-import 'package:nexu/app/router/app_routes.dart';
-import 'package:nexu/core/services/firebase_environment.dart';
-import 'package:nexu/core/widgets/app_widgets.dart';
-import 'package:nexu/features/auth/presentation/login_screen.dart';
-import 'package:nexu/features/auth/presentation/providers/auth_session_provider.dart';
-import 'package:nexu/features/invoices/presentation/gst_portal_dialog.dart';
-import 'package:nexu/features/onboarding/presentation/onboarding_screen.dart';
-import 'package:nexu/main.dart' as nexu;
+import 'package:firmex/app/app.dart';
+import 'package:firmex/app/router/app_router.dart';
+import 'package:firmex/app/router/app_routes.dart';
+import 'package:firmex/core/services/firebase_environment.dart';
+import 'package:firmex/core/widgets/app_widgets.dart';
+import 'package:firmex/features/auth/presentation/login_screen.dart';
+import 'package:firmex/features/auth/presentation/providers/auth_session_provider.dart';
+import 'package:firmex/features/invoices/presentation/gst_portal_dialog.dart';
+import 'package:firmex/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:firmex/main.dart' as firmex;
 
 Future<void> waitFor(WidgetTester tester, Finder finder) async {
   final deadline = DateTime.now().add(const Duration(seconds: 45));
@@ -48,17 +48,23 @@ void main() {
   testWidgets('demo owner can sign in and open native business screens', (
     tester,
   ) async {
-    const email = String.fromEnvironment('NEXU_TEST_EMAIL');
-    const password = String.fromEnvironment('NEXU_TEST_PASSWORD');
+    const email = String.fromEnvironment(
+      'FIRMEX_TEST_EMAIL',
+      defaultValue: String.fromEnvironment('NEXU_TEST_EMAIL'),
+    );
+    const password = String.fromEnvironment(
+      'FIRMEX_TEST_PASSWORD',
+      defaultValue: String.fromEnvironment('NEXU_TEST_PASSWORD'),
+    );
     expect(FirebaseEnvironment.emulator, isTrue);
     expect(email, isNotEmpty);
     expect(password, isNotEmpty);
 
-    nexu.main();
-    await waitFor(tester, find.byType(NexuApp));
+    firmex.main();
+    await waitFor(tester, find.byType(FirmexApp));
     await FirebaseEnvironment.auth.signOut();
     final container = ProviderScope.containerOf(
-      tester.element(find.byType(NexuApp)),
+      tester.element(find.byType(FirmexApp)),
     );
     container.listen(authSessionProvider, (_, session) {
       if (session.hasError) {
@@ -90,10 +96,10 @@ void main() {
     await tester.ensureVisible(signIn);
     await tester.tap(signIn);
     await tester.pump();
-    await waitFor(tester, find.text('Welcome to NEXU'));
+    await waitFor(tester, find.text('Welcome to Firmex'));
 
     for (final (route, label) in [
-      (AppRoutes.home, 'Welcome to NEXU'),
+      (AppRoutes.home, 'Welcome to Firmex'),
       (AppRoutes.sales, 'New sale'),
       (AppRoutes.stock, 'Stock overview'),
       (AppRoutes.customers, 'Customer directory'),
@@ -198,32 +204,32 @@ void main() {
 }
 
 Future<void> verifyGoogleEmulatorCredential() async {
-    // Exercise Firebase's credential handoff using an emulator-only identity.
-    final googleApp = await Firebase.initializeApp(
-      name: 'nexu-google-smoke',
-      options: FirebaseEnvironment.app.options,
+  // Exercise Firebase's credential handoff using an emulator-only identity.
+  final googleApp = await Firebase.initializeApp(
+    name: 'firmex-google-smoke',
+    options: FirebaseEnvironment.app.options,
+  );
+  final auth = FirebaseAuth.instanceFor(app: googleApp);
+  try {
+    await auth.useAuthEmulator(
+      FirebaseEnvironment.emulatorHost,
+      FirebaseEnvironment.authPort,
     );
-    final auth = FirebaseAuth.instanceFor(app: googleApp);
-    try {
-      await auth.useAuthEmulator(
-        FirebaseEnvironment.emulatorHost,
-        FirebaseEnvironment.authPort,
-      );
-      final google = await auth.signInWithCredential(
-        GoogleAuthProvider.credential(
-          idToken: '{"sub":"native-google-smoke","email":"native-google@example.test","email_verified":true}',
-        ),
-      );
-      expect(google.user?.email, 'native-google@example.test');
-      // Read the issued emulator token since Windows omits provider metadata.
-      final token = (await google.user!.getIdToken())!.split('.');
-      final claims = jsonDecode(
-        utf8.decode(base64Url.decode(base64Url.normalize(token[1]))),
-      ) as Map;
-      expect((claims['firebase'] as Map)['sign_in_provider'], 'google.com');
-      debugPrint('Verified mock Google credential handoff');
-    } finally {
-      await auth.signOut();
-      await googleApp.delete();
-    }
+    final google = await auth.signInWithCredential(
+      GoogleAuthProvider.credential(
+        idToken: '{"sub":"native-google-smoke","email":"native-google@example.test","email_verified":true}',
+      ),
+    );
+    expect(google.user?.email, 'native-google@example.test');
+    // Read the issued emulator token since Windows omits provider metadata.
+    final token = (await google.user!.getIdToken())!.split('.');
+    final claims = jsonDecode(
+      utf8.decode(base64Url.decode(base64Url.normalize(token[1]))),
+    ) as Map;
+    expect((claims['firebase'] as Map)['sign_in_provider'], 'google.com');
+    debugPrint('Verified mock Google credential handoff');
+  } finally {
+    await auth.signOut();
+    await googleApp.delete();
+  }
 }

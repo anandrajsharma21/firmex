@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:nexu/features/finance/domain/enums/transaction_type.dart';
-import 'package:nexu/features/finance/domain/utils/finance_balance_engine.dart';
+import 'package:firmex/features/finance/domain/enums/transaction_type.dart';
+import 'package:firmex/features/finance/domain/utils/finance_balance_engine.dart';
 
 void main() {
   group('FinanceBalanceEngine', () {

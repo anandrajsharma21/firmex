@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/features/finance/domain/utils/money_utils.dart';
+import 'package:firmex/features/finance/domain/utils/money_utils.dart';
 
 void main() {
   test(

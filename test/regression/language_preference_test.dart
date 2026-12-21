@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nexu/app/navigation/app_sidebar.dart';
-import 'package:nexu/app/navigation/premium_bottom_navigation.dart';
-import 'package:nexu/core/localization/app_language.dart';
-import 'package:nexu/core/localization/app_strings.dart';
-import 'package:nexu/core/localization/language_preference.dart';
+import 'package:firmex/app/navigation/app_sidebar.dart';
+import 'package:firmex/app/navigation/premium_bottom_navigation.dart';
+import 'package:firmex/core/localization/app_language.dart';
+import 'package:firmex/core/localization/app_strings.dart';
+import 'package:firmex/core/localization/language_preference.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 

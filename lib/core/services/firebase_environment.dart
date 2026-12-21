@@ -11,9 +11,11 @@ import '../../firebase_options_beta_desktop.dart' as beta_desktop;
 import 'package:flutter/services.dart' show appFlavor;
 
 abstract final class FirebaseEnvironment {
-  static const emulator = bool.fromEnvironment('NEXU_FIREBASE_EMULATOR');
+  static const emulator =
+      bool.fromEnvironment('FIRMEX_FIREBASE_EMULATOR') ||
+      bool.fromEnvironment('NEXU_FIREBASE_EMULATOR');
   static const project = 'demo-nexu';
-  static const _emulatorAppName = 'nexu-local';
+  static const _emulatorAppName = 'firmex-local';
   static const _demoOptions = FirebaseOptions(
     apiKey: 'demo-api-key',
     appId: '1:123456789:web:0000000000000000',
@@ -26,7 +28,10 @@ abstract final class FirebaseEnvironment {
   static const authPort = 9099;
   static const firestorePort = 8080;
   static const functionsPort = 5001;
-  static const _configuredHost = String.fromEnvironment('NEXU_EMULATOR_HOST');
+  static const _configuredHost = String.fromEnvironment(
+    'FIRMEX_EMULATOR_HOST',
+    defaultValue: String.fromEnvironment('NEXU_EMULATOR_HOST'),
+  );
 
   static bool get usesHttpCallable =>
       !kIsWeb &&
@@ -58,7 +63,9 @@ abstract final class FirebaseEnvironment {
       final isAndroid =
           !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
-      const betaFlag = bool.fromEnvironment('NEXU_BETA');
+      const betaFlag =
+          bool.fromEnvironment('FIRMEX_BETA') ||
+          bool.fromEnvironment('NEXU_BETA');
 
       if (isAndroid && betaFlag && appFlavor != 'beta') {
         throw StateError('Android Beta requires the beta flavor.');
