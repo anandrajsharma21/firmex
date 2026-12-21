@@ -4,20 +4,18 @@
 
 FIRMEX is a multiplatform business management application designed for Indian businesses, built using Flutter and Firebase.
 
-- **Downloadable release:** NEXU v0.1.0 Beta 1
-- **Firmex status:** Development preview
-- **Platforms:** Android · Windows · Web
-
 ## Downloads
 
-These archives are from the original NEXU Beta 1 preview. The Firmex branding is available in the development source.
+**Firmex Beta 1.0.0 (build 5)** is available for Android, Windows and web. Choose a file below to test the app. The source archives on the [prerelease page](https://github.com/anandrajsharma21/firmex/releases/tag/v0.1.0-beta.1) reflect the original Beta 1 tag.
 
 | Platform | Download |
 |---|---|
-| Android | [Signed APK](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/NEXU-Beta-Android.apk) |
-| Windows | [Desktop application](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/NEXU-Beta-Windows.zip) |
-| Web | [Web package](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/NEXU-Beta-Web.zip) |
-| Integrity | [SHA256 checksums](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) |
+| Android | [Signed APK](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/Firmex-Beta-1.0.0-build-5.apk) |
+| Windows | [Windows x64 ZIP](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/Firmex-Beta-1.0.0-build-5-Windows.zip) |
+| Web | [Web ZIP](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/Firmex-Beta-1.0.0-build-5-Web.zip) |
+| Integrity | [SHA-256 checksums](https://github.com/anandrajsharma21/firmex/releases/download/v0.1.0-beta.1/Firmex-Beta-1.0.0-build-5-SHA256SUMS.txt) |
+
+Workspace owners and admins can open **More → GST statement review** to review a GSTR-2B JSON file and export a CSV. Use synthetic records for testing. The Beta requires internet access for sign-in and workspace data.
 
 ## Core Modules
 
@@ -53,13 +51,13 @@ Module availability and functionality may vary during Beta development.
 
 1. Download the signed APK.
 2. Allow installation from the downloading application if prompted.
-3. Install and launch NEXU Beta.
+3. Install or update Firmex Beta and open it on your phone.
 
 ### Windows
 
 1. Download and extract the Windows ZIP.
 2. Keep all DLL files and application data together.
-3. Launch `nexu.exe`.
+3. Launch `firmex.exe`.
 
 ### Web
 
@@ -125,7 +123,7 @@ npm --prefix functions run lint
 npm --prefix functions run build
 ```
 
-415 Flutter tests passed during Beta release preparation.
+Build 5 passed Flutter analysis and 434 Flutter tests. Android emulator checks covered installation, sign-in, GSTR-2B import and CSV export. The extracted Windows app launched, and the web ZIP opened in Chrome and Edge.
 
 ## Security
 
@@ -143,7 +141,7 @@ See [SECURITY.md](SECURITY.md) for security reporting information.
 - Backend-dependent business operations may be unavailable.
 - Web hosting is not currently enabled.
 - Complete end-to-end testing and security validation remain pending.
-- Public release tags may not correspond exactly to the binary build source.
+- GST filing and provider submissions remain pending.
 - This Beta is not intended for production operations or sensitive business data.
 
 ## Documentation
