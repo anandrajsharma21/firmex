@@ -42,5 +42,5 @@ confirmation. Partial payments preserve the original amount.
 Pure balance/settlement arithmetic only. No live credit posting, settlement
 callables, balance queries, UI or finance integration yet. Keep credit
 collections denied until their schema and integration tests are ready.
-Implement alongside Sales, Purchases and Accounting, not as independent
+Implement alongside Sales, Purchases and Accounting, not as independents 
 unbacked money movements.
