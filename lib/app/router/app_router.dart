@@ -3,7 +3,7 @@ import '../../features/invoices/presentation/invoice_screen.dart';
 import '../../features/finance/presentation/monthly_activity_screen.dart';
 import '../../features/finance/presentation/journal_screen.dart';
 import '../../features/employees/presentation/employees_screen.dart';
-import '../../features/workspace/presentation/screens/workspace_members_screen.dart';
+import '../../features/workspace/presentation/screens/workspace_members_screen.dart'
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
